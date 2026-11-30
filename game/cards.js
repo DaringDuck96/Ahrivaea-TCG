@@ -36,7 +36,7 @@ C('firebrand_bolt', 'Firebrand Bolt', 'Spell', 0, 1, null, null, 'Deal 2 damage 
 C('raider_outrider', 'Raider Outrider', 'Unit', 1, 1, 2, 2, 'Swift', { kw: ['swift'] });
 C('shieldbreaker_brute', 'Shieldbreaker Brute', 'Unit', 1, 1, 3, 1, '');
 C('pit_fighter', 'Pit Fighter', 'Unit', 1, 1, 2, 2, 'Gets +1 Power while attacking.');
-C('battle_cry', 'Battle Cry', 'Spell', 1, 1, null, null, 'Units you control get +1 Power this turn. Draw a card.', {
+C('battle_cry', "Roar of the Banner", 'Spell', 1, 1, null, null, 'Units you control get +1 Power this turn. Draw a card.', {
   res: async p => { P(p).board.forEach(u => u.tp += 1); await draw(p, 1); } });
 C('sudden_riposte', 'Sudden Riposte', 'Reaction', 1, 1, null, null, 'Play when your opponent declares attackers. Deal 2 damage to an attacking unit.', {
   when: 'attack', tgt: tgtUnit(() => attackingFilter, 'Sudden Riposte: choose an attacking unit.'),
@@ -129,7 +129,7 @@ C('living_codex', 'The Living Codex', 'Unit', 4, 2, 5, 5, 'When this enters play
 F = 'Farstrider';
 C('cloud_scout', 'Cloud Scout', 'Unit', 0, 1, 1, 1, 'Flying', { kw: ['flying'] });
 C('phantom_duelist', 'Phantom Duelist', 'Unit', 0, 1, 2, 2, 'When this is targeted by a spell or Reaction, destroy it.', { kw: ['illusion'] });
-C('second_thoughts', 'Second Thoughts', 'Reaction', 0, 1, null, null, 'Play when your opponent casts a spell. Cancel it if its mana value is 2 or less.', {
+C('second_thoughts', "Turn of the Wind", 'Reaction', 0, 1, null, null, 'Play when your opponent casts a spell. Cancel it if its mana value is 2 or less.', {
   when: 'cast', can: (p, w) => w && w.d.mv <= 2, res: async (p, x) => { x.w.cancelled = true; } });
 C('windward_courier', 'Windward Courier', 'Unit', 1, 1, 1, 1, 'Flying. When this enters play, draw a card.', { kw: ['flying'], enter: async p => draw(p, 1) });
 C('skyhook_corsair', 'Skyhook Corsair', 'Unit', 1, 1, 2, 1, 'Flying', { kw: ['flying'] });
@@ -166,8 +166,8 @@ C('leviathan_far_sky', 'Leviathan of the Far Sky', 'Unit', 4, 2, 5, 6, "Flying. 
 F = 'Wildborn';
 C('mossling', 'Mossling', 'Unit', 0, 1, 1, 2, 'When this enters play, you may put a card from your hand into your Well.', { enter: async p => handToWell(p, true) });
 C('thornpup', 'Thornpup', 'Unit', 0, 1, 1, 1, 'When this enters play, put a +1/+1 counter on it.', { enter: async (p, u) => { u.counters += 1; } });
-C('wild_growth', 'Wild Growth', 'Spell', 0, 1, null, null, 'Put a +1/+1 counter on a unit, then draw a card.', {
-  can: () => allUnits().length > 0, tgt: tgtUnit(() => () => true, 'Wild Growth: choose a unit.'),
+C('wild_growth', "Sap Surge", 'Spell', 0, 1, null, null, 'Put a +1/+1 counter on a unit, then draw a card.', {
+  can: () => allUnits().length > 0, tgt: tgtUnit(() => () => true, 'Sap Surge: choose a unit.'),
   res: async (p, x) => { if (live(x.t.a)) x.t.a.counters += 1; await draw(p, 1); } });
 C('grove_tender', 'Grove Tender', 'Unit', 1, 1, 1, 3, 'When this enters play, put the top card of your deck into your Well.', { enter: async p => topToWell(p, 1) });
 C('ironbark_bear', 'Ironbark Bear', 'Unit', 1, 1, 2, 3, '');
@@ -197,7 +197,7 @@ C('oakheart_druid', 'Oakheart Druid', 'Unit', 3, 1, 3, 4, 'When this enters play
 C('heart_old_grove', 'Heart of the Old Grove', 'Relic', 3, 1, null, null, 'Whenever a unit with 5 or more Power enters play under your control, draw a card.');
 C('thornmaw_wyrm', 'Thornmaw Wyrm', 'Unit', 4, 1, 6, 5, 'When this enters play, deal 2 damage to each enemy unit with Flying.', {
   enter: async (p, u) => { [...P(O(p)).board].filter(v => hasKw(v, 'flying')).forEach(v => dmgUnit(v, 2, { p })); } });
-C('call_of_the_wild', 'Call of the Wild', 'Spell', 3, 2, null, null, 'Put two +1/+1 counters on each unit you control.', { res: async p => { P(p).board.forEach(u => u.counters += 2); } });
+C('call_of_the_wild', "Song of the Deep Wood", 'Spell', 3, 2, null, null, 'Put two +1/+1 counters on each unit you control.', { res: async p => { P(p).board.forEach(u => u.counters += 2); } });
 C('ancient_of_thorns', 'Ancient of Thorns', 'Unit', 4, 2, 7, 7, 'When this enters play, put the top card of your deck into your Well.', { enter: async p => topToWell(p, 1) });
 C('worldroot_colossus', 'Worldroot Colossus', 'Unit', 5, 2, 8, 8, 'Other units you control get +1 Power and +1 Health.');
 
@@ -252,7 +252,7 @@ C('lancer_of_dawn', 'Lancer of the Dawn', 'Unit', 1, 1, 2, 2, 'Gets +1 Power whi
 C('sanctuary_ward', 'Sanctuary Ward', 'Reaction', 1, 1, null, null, 'Play when your opponent casts a spell that targets a unit you control. Cancel it.', {
   when: 'cast', can: (p, w) => w && tUnits(w).some(u => u.ctrl === p), res: async (p, x) => { x.w.cancelled = true; } });
 C('healing_hymn', 'Healing Hymn', 'Spell', 1, 1, null, null, 'Gain 3 life and draw a card.', { res: async p => { gainLife(p, 3); await draw(p, 1); } });
-C('call_to_arms', 'Call to Arms', 'Spell', 1, 1, null, null, 'Create two 1/1 Squire units.', { res: async p => { await mkToken(p, 'squire'); await mkToken(p, 'squire'); } });
+C('call_to_arms', "Squires to the Line", 'Spell', 1, 1, null, null, 'Create two 1/1 Squire units.', { res: async p => { await mkToken(p, 'squire'); await mkToken(p, 'squire'); } });
 C('knight_silver_oath', 'Knight of the Silver Oath', 'Unit', 2, 1, 3, 3, 'When this enters play, create a 1/1 Squire unit.', { enter: async p => mkToken(p, 'squire') });
 C('pegasus_rider', 'Pegasus Rider', 'Unit', 2, 1, 2, 2, 'Flying', { kw: ['flying'] });
 C('hymn_of_valor', 'Hymn of Valor', 'Relic', 2, 1, null, null, 'Your units get +1 Power.');
@@ -262,7 +262,7 @@ C('judgment_light', 'Judgment Light', 'Spell', 2, 1, null, null, 'Destroy a unit
 C('paladin_commander', 'Paladin Commander', 'Unit', 3, 1, 3, 4, 'Whenever you attack with 3 or more units, draw a card.');
 C('sanctified_ground', 'Sanctified Ground', 'Relic', 3, 1, null, null, 'At the start of your turn, create a 1/1 Squire unit.', { startTurn: async p => mkToken(p, 'squire') });
 C('oathbound_guardian', 'Oathbound Guardian', 'Unit', 2, 2, 2, 6, 'Guard. Your other units get +1 Health.', { kw: ['guard'] });
-C('last_stand', 'Last Stand', 'Reaction', 3, 1, null, null, 'Play when your opponent declares attackers. Your units get +1 Power and +2 Health this turn.', {
+C('last_stand', "Hold the Gate", 'Reaction', 3, 1, null, null, 'Play when your opponent declares attackers. Your units get +1 Power and +2 Health this turn.', {
   when: 'attack', res: async p => { P(p).board.forEach(u => { u.tp += 1; u.th += 2; }); } });
 C('archon_of_mercy', 'Archon of Mercy', 'Unit', 4, 1, 4, 4, 'Flying. When this enters play, create two 1/1 Squire units.', { kw: ['flying'], enter: async p => { await mkToken(p, 'squire'); await mkToken(p, 'squire'); } });
 C('wrath_of_dawn', 'Wrath of the Dawn', 'Spell', 3, 2, null, null, 'Destroy each unit with 3 or more Power.', {

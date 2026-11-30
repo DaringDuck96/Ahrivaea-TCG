@@ -71,7 +71,7 @@ X('red_banner_champion', 'Champion of the Red Banner', 'Unit', 3, 2, 5, 4, 'R', 
 X('inferno_lance', 'Inferno Lance', 'Spell', 2, 2, null, null, 'R', 'Deal 5 damage to any unit or player.', spellHitAny('Inferno Lance', 5));
 X('phoenix_hatchling', 'Phoenix Hatchling', 'Unit', 2, 1, 2, 1, 'R', 'Flying, Swift, Echo', { kw: ['flying', 'swift', 'echo'] });
 X('warmonger_titan', 'Warmonger Titan', 'Unit', 5, 1, 6, 6, 'R', 'Swift. Whenever this attacks, deal 2 damage to the defending player.', { kw: ['swift'], onAttack: async (p, u) => dmgPlayer(O(p), 2, { unit: u }) });
-X('molten_rain', 'Molten Rain', 'Spell', 3, 2, null, null, 'R', 'Deal 3 damage to each enemy unit, then deal 3 damage to your opponent.', { dmg: 3, aiAs: 'flame_volley', aiBonus: 3, res: async p => { [...P(O(p)).board].forEach(u => dmgUnit(u, 3, { p })); await dmgPlayer(O(p), 3, { p }); } });
+X('molten_rain', "Emberfall", 'Spell', 3, 2, null, null, 'R', 'Deal 3 damage to each enemy unit, then deal 3 damage to your opponent.', { dmg: 3, aiAs: 'flame_volley', aiBonus: 3, res: async p => { [...P(O(p)).board].forEach(u => dmgUnit(u, 3, { p })); await dmgPlayer(O(p), 3, { p }); } });
 X('burning_retort', 'Burning Retort', 'Reaction', 1, 1, null, null, 'R', 'Play when your opponent declares attackers. Deal 2 damage to each attacking unit.', { when: 'attack', ai: 'sweepAttackers', dmg: 2, res: async p => { allUnits().filter(u => u.attacking && u.ctrl !== p).forEach(u => dmgUnit(u, 2, { p })); } });
 X('bladestorm_duelist', 'Bladestorm Duelist', 'Unit', 3, 1, 3, 3, 'R', 'Swift, Drain', { kw: ['swift', 'drain'] });
 X('ignara_dragon_queen', 'Ignara, Dragon Queen', 'Unit', 5, 2, 7, 6, 'L', 'Flying, Swift. When this enters play, deal 3 damage to each enemy unit.', { kw: ['flying', 'swift'], enter: async p => { [...P(O(p)).board].forEach(u => dmgUnit(u, 3, { p })); } });
@@ -107,7 +107,7 @@ X('ward_of_runes', 'Ward of Runes', 'Reaction', 1, 1, null, null, 'U', 'Play whe
 X('archivist_vell', 'Archivist Vell', 'Unit', 3, 2, 3, 5, 'R', 'Whenever you cast a spell, draw a card.', { onSpell: async p => draw(p, 1) });
 X('codex_endless_pages', 'Codex of Endless Pages', 'Relic', 4, 1, null, null, 'R', 'Chapter I: Draw 2 cards. Chapter II: Draw 2 cards. Chapter III: Draw 2 cards, then put this card into your Well.', chapter(async p => draw(p, 2), async p => draw(p, 2), async (p, r) => { await draw(p, 2); relicToWell(r); }));
 X('rune_colossus', 'Rune Colossus', 'Unit', 5, 1, 4, 6, 'R', 'When this enters play, Inscribe it three times. Gets +1 Power and +1 Health for each rune counter on it.', { runePH: true, enter: enterInscribeSelf(3) });
-X('unmake', 'Unmake', 'Spell', 3, 2, null, null, 'R', "Put any unit into its owner's Well.", { aiAs: 'erase_from_history', aiF: () => true, can: () => allUnits().length > 0, tgt: tgtUnit(() => () => true, 'Unmake: choose a unit.'), res: async (p, x) => { if (live(x.t.a)) { log(`${nm(def(x.t.a).name)} is unmade into a Well.`); unitToWell(x.t.a); } } });
+X('unmake', "Strike from the Record", 'Spell', 3, 2, null, null, 'R', "Put any unit into its owner's Well.", { aiAs: 'erase_from_history', aiF: () => true, can: () => allUnits().length > 0, tgt: tgtUnit(() => () => true, 'Strike from the Record: choose a unit.'), res: async (p, x) => { if (live(x.t.a)) { log(`${nm(def(x.t.a).name)} is unmade into a Well.`); unitToWell(x.t.a); } } });
 X('prophet_of_ash', 'Prophet of Ash', 'Unit', 3, 1, 3, 3, 'R', 'Flying. At the start of your turn, Prophecy 2.', { kw: ['flying'], startTurn: async p => prophecy(p, 2) });
 X('rewrite_fate', 'Rewrite Fate', 'Reaction', 2, 2, null, null, 'R', 'Play when your opponent casts a spell. Cancel it, then draw a card.', counterIf(() => true, async p => draw(p, 1)));
 X('runeblade_sentinel', 'Runeblade Sentinel', 'Unit', 2, 1, 1, 3, 'R', 'Guard. Gets +1 Power for each rune counter on cards you control.', { kw: ['guard'], selfMod: u => ({ p: runeTotal(u.ctrl) }) });
@@ -127,7 +127,7 @@ X('harbor_illusionist', 'Harbor Illusionist', 'Unit', 2, 1, 1, 3, 'C', 'When thi
 X('drifting_scholar', 'Drifting Scholar', 'Unit', 2, 1, 2, 2, 'C', 'Flying', { kw: ['flying'] });
 X('riptide', 'Riptide', 'Spell', 2, 1, null, null, 'C', "Return a unit to its owner's hand. Draw a card.", { aiAs: 'gust_of_return', aiBonus: 1.5, can: () => allUnits().length > 0, tgt: tgtUnit(() => () => true, 'Riptide: return a unit to its owner’s hand.'), res: async (p, x) => { if (live(x.t.a)) bounce(x.t.a); await draw(p, 1); } });
 X('phantom_lancer', 'Phantom Lancer', 'Unit', 1, 1, 3, 2, 'C', 'When this is targeted by a spell or Reaction, destroy it.', { kw: ['illusion'] });
-X('fog_bank', 'Fog Bank', 'Reaction', 1, 1, null, null, 'C', 'Play when your opponent declares attackers. An attacking unit deals no damage this turn.', { when: 'attack', aiAs: 'smoke_bomb', tgt: tgtUnit(() => attackingFilter, 'Fog Bank: choose an attacking unit.'), res: async (p, x) => { if (live(x.t.a)) x.t.a.noDmg = true; } });
+X('fog_bank', "Seamist Veil", 'Reaction', 1, 1, null, null, 'C', 'Play when your opponent declares attackers. An attacking unit deals no damage this turn.', { when: 'attack', aiAs: 'smoke_bomb', tgt: tgtUnit(() => attackingFilter, 'Seamist Veil: choose an attacking unit.'), res: async (p, x) => { if (live(x.t.a)) x.t.a.noDmg = true; } });
 X('tempest_mage', 'Tempest Mage', 'Unit', 3, 1, 2, 3, 'U', "Flying. When this enters play, return an enemy unit with mana value 3 or less to its owner's hand.", { kw: ['flying'], enter: enterBounce('Tempest Mage', 3) });
 X('thought_snare', 'Thought Snare', 'Reaction', 2, 1, null, null, 'U', 'Play when your opponent casts a spell. Cancel it if it is a Unit.', counterIf(d => d.type === 'Unit'));
 X('skyborne_courier', 'Skyborne Courier', 'Unit', 3, 1, 2, 2, 'U', 'Flying. When this enters play, draw 2 cards.', { kw: ['flying'], enter: enterDraw(2) });
@@ -137,7 +137,7 @@ X('navigators_chart', "Navigator's Chart", 'Relic', 1, 1, null, null, 'U', 'At t
   const c = await chooseCards(p, [top], "Navigator's Chart: choose the card to put it on the bottom of your deck, or confirm with none to keep it on top.", 0, 1);
   if (c[0]) { pl.deck.shift(); pl.deck.push(top); log(`${esc(pl.name)} puts a card on the bottom of their deck.`); } } });
 X('storm_petrel', 'Storm Petrel', 'Unit', 2, 1, 2, 1, 'U', 'Flying, Swift', { kw: ['flying', 'swift'] });
-X('dispel', 'Dispel', 'Reaction', 0, 1, null, null, 'U', 'Play when your opponent casts a spell. Cancel it if it is a Spell or a Relic.', Object.assign(counterIf(d => d.type === 'Spell' || d.type === 'Relic'), { aiAs: 'second_thoughts' }));
+X('dispel', "Scatter on the Wind", 'Reaction', 0, 1, null, null, 'U', 'Play when your opponent casts a spell. Cancel it if it is a Spell or a Relic.', Object.assign(counterIf(d => d.type === 'Spell' || d.type === 'Relic'), { aiAs: 'second_thoughts' }));
 X('wavebreaker_sentinel', 'Wavebreaker Sentinel', 'Unit', 3, 1, 2, 5, 'U', 'Flying', { kw: ['flying'] });
 X('mass_mirage', 'Mass Mirage', 'Spell', 4, 1, null, null, 'U', "Return each unit with mana value 2 or less to its owner's hand.", { ai: 'massBounce', res: async () => { allUnits().filter(u => mvOf(u) <= 2).forEach(bounce); } });
 X('sky_pirate', 'Sky Pirate', 'Unit', 2, 1, 2, 2, 'U', 'Flying. Whenever this deals damage to your opponent, draw a card.', { kw: ['flying'], onHitFace: async p => draw(p, 1) });
@@ -162,7 +162,7 @@ X('vine_lasher', 'Vine Lasher', 'Unit', 2, 1, 2, 3, 'C', 'Reach', { kw: ['reach'
 X('feral_instinct', 'Feral Instinct', 'Reaction', 0, 1, null, null, 'C', 'Play when your opponent declares attackers. A unit you control gets +1 Power and +2 Health this turn.', reactPump('Feral Instinct', 1, 2));
 X('greathorn_elk', 'Greathorn Elk', 'Unit', 3, 1, 4, 4, 'C', '');
 X('den_mother', 'Den Mother', 'Unit', 3, 1, 2, 3, 'C', 'When this enters play, create a 2/2 Wolf unit.', { enter: enterTokens('wolf', 1) });
-X('overgrowth', 'Overgrowth', 'Spell', 1, 1, null, null, 'C', 'Put a +1/+1 counter on each unit you control.', { ai: 'buffAll', res: async p => { P(p).board.forEach(u => u.counters += 1); } });
+X('overgrowth', "Grovebloom", 'Spell', 1, 1, null, null, 'C', 'Put a +1/+1 counter on each unit you control.', { ai: 'buffAll', res: async p => { P(p).board.forEach(u => u.counters += 1); } });
 X('mossy_giant', 'Mossy Giant', 'Unit', 5, 1, 6, 6, 'C', '');
 X('alpha_wolf', 'Alpha Wolf', 'Unit', 3, 1, 3, 3, 'U', 'Your other units get +1 Power.', { aura: { p: 1 } });
 X('bountiful_harvest', 'Bountiful Harvest', 'Spell', 2, 1, null, null, 'U', 'Put the top 2 cards of your deck into your Well. Draw a card.', { ai: 'ramp', aiVal: 3.5, res: async p => { topToWell(p, 2); await draw(p, 1); } });
@@ -180,11 +180,11 @@ X('strangling_roots', 'Strangling Roots', 'Reaction', 1, 1, null, null, 'U', 'Pl
 X('circle_of_druids', 'Circle of Druids', 'Relic', 2, 1, null, null, 'U', 'At the start of your turn, put a +1/+1 counter on a unit you control.', { startTurn: async p => { const t = await pickUnit(p, own(p), 'Circle of Druids: put a +1/+1 counter on a unit you control.'); if (t) t.counters += 1; } });
 X('stampede', 'Stampede', 'Spell', 3, 1, null, null, 'U', 'Units you control get +2 Power and +1 Health this turn.', { ai: 'buffAll', res: async p => { P(p).board.forEach(u => { u.tp += 2; u.th += 1; }); } });
 X('seedkeeper_elder', 'Seedkeeper Elder', 'Unit', 2, 1, 1, 3, 'U', 'When this enters play, put a card from your hand into your Well, then draw a card.', { enter: async p => { await handToWell(p, false); await draw(p, 1); } });
-X('ancient_hydra', 'Ancient Hydra', 'Unit', 3, 2, 4, 4, 'R', 'When this enters play, put a +1/+1 counter on it for each other unit you control.', { enter: async (p, u) => { u.counters += P(p).board.filter(v => v !== u).length; } });
-X('call_the_herd', 'Call the Herd', 'Spell', 3, 2, null, null, 'R', 'Create three 2/2 Wolf units.', { ai: 'tokens', aiVal: 6, res: async p => { for (let i = 0; i < 3; i++) await mkToken(p, 'wolf'); } });
+X('ancient_hydra', "Mossmaw Hydra", 'Unit', 3, 2, 4, 4, 'R', 'When this enters play, put a +1/+1 counter on it for each other unit you control.', { enter: async (p, u) => { u.counters += P(p).board.filter(v => v !== u).length; } });
+X('call_the_herd', "Howl of the Pack", 'Spell', 3, 2, null, null, 'R', 'Create three 2/2 Wolf units.', { ai: 'tokens', aiVal: 6, res: async p => { for (let i = 0; i < 3; i++) await mkToken(p, 'wolf'); } });
 X('worldtree_dryad', 'Dryad of the Worldtree', 'Unit', 2, 1, 2, 2, 'R', 'While this is in play, you may add a second card to your Well each turn.', { extraWell: true });
 X('bramblehorn_king', 'Bramblehorn King', 'Unit', 5, 1, 6, 6, 'R', 'Guard. Your other units get +1 Power and +1 Health.', { kw: ['guard'], aura: { p: 1, h: 1 } });
-X('primal_rage', 'Primal Rage', 'Reaction', 1, 1, null, null, 'R', 'Play when your opponent declares attackers. A unit you control gets +4 Power and +4 Health this turn.', reactPump('Primal Rage', 4, 4));
+X('primal_rage', "Wildheart Fury", 'Reaction', 1, 1, null, null, 'R', 'Play when your opponent declares attackers. A unit you control gets +4 Power and +4 Health this turn.', reactPump("Wildheart Fury", 4, 4));
 X('verdant_titan', 'Verdant Titan', 'Unit', 6, 1, 8, 8, 'R', 'Reach. When this enters play, put the top 2 cards of your deck into your Well.', { kw: ['reach'], enter: async p => topToWell(p, 2) });
 X('undying_thornbeast', 'Undying Thornbeast', 'Unit', 3, 1, 4, 4, 'R', 'Echo', { kw: ['echo'] });
 X('yrsa_heart_wild', 'Yrsa, Heart of the Wild', 'Unit', 5, 2, 7, 7, 'L', 'Reach. Your other units get +2 Power and +2 Health.', { kw: ['reach'], aura: { p: 2, h: 2 } });
@@ -199,7 +199,7 @@ X('smuggler', 'Smuggler', 'Unit', 1, 1, 2, 2, 'C', 'When this enters play, draw 
 X('rooftop_lookout', 'Rooftop Lookout', 'Unit', 1, 1, 1, 3, 'C', 'Ambush', { kw: ['ambush'] });
 X('venom_vial', 'Venom Vial', 'Spell', 0, 1, null, null, 'C', 'A unit you control gains Venom this turn.', spellOwn('Venom Vial', (p, u) => { u.tkw.push('venom'); }));
 X('cutthroat', 'Cutthroat', 'Unit', 2, 1, 3, 1, 'C', 'Venom', { kw: ['venom'] });
-X('blackmail', 'Blackmail', 'Spell', 1, 1, null, null, 'C', 'Your opponent discards a random card.', { ai: 'discard', can: p => P(O(p)).hand.length > 0, res: async p => { const oh = P(O(p)).hand; if (!oh.length) return; const c = oh[Math.floor(RNG() * oh.length)]; oh.splice(oh.indexOf(c), 1); P(O(p)).grave.push(c); log(`${esc(P(O(p)).name)} discards ${nm(def(c).name)}.`); } });
+X('blackmail', "Whispered Threat", 'Spell', 1, 1, null, null, 'C', 'Your opponent discards a random card.', { ai: 'discard', can: p => P(O(p)).hand.length > 0, res: async p => { const oh = P(O(p)).hand; if (!oh.length) return; const c = oh[Math.floor(RNG() * oh.length)]; oh.splice(oh.indexOf(c), 1); P(O(p)).grave.push(c); log(`${esc(P(O(p)).name)} discards ${nm(def(c).name)}.`); } });
 X('alley_ambusher', 'Alley Ambusher', 'Unit', 2, 1, 3, 2, 'C', 'Ambush', { kw: ['ambush'] });
 X('dirty_trick', 'Dirty Trick', 'Reaction', 0, 1, null, null, 'C', 'Play when your opponent declares attackers. An attacking unit gets -2 Power this turn.', { when: 'attack', aiAs: 'glyph_of_hesitation', tgt: tgtUnit(() => attackingFilter, 'Dirty Trick: choose an attacking unit.'), res: async (p, x) => { if (live(x.t.a)) x.t.a.tp -= 2; } });
 X('dock_enforcer', 'Dock Enforcer', 'Unit', 3, 1, 4, 4, 'C', 'When this enters play, lose 2 life.', { enter: async p => loseLife(p, 2) });
@@ -247,10 +247,10 @@ X('oath_of_unity', 'Oath of Unity', 'Spell', 3, 1, null, null, 'U', 'Put a +1/+1
 X('mending_light', 'Mending Light', 'Spell', 1, 1, null, null, 'U', 'Gain 5 life.', { ai: 'gain', res: async p => gainLife(p, 5) });
 X('shield_wall', 'Shield Wall', 'Unit', 2, 1, 1, 5, 'U', 'Guard', { kw: ['guard'] });
 X('high_paladin_seren', 'High Paladin Seren', 'Unit', 3, 2, 4, 5, 'R', 'Guard, Drain', { kw: ['guard', 'drain'] });
-X('day_of_judgment', 'Day of Judgment', 'Spell', 4, 2, null, null, 'R', 'Destroy each unit.', { ai: 'wipeAll', res: async () => { for (const u of allUnits()) if (live(u)) await destroy(u); } });
+X('day_of_judgment', "The Sun's Verdict", 'Spell', 4, 2, null, null, 'R', 'Destroy each unit.', { ai: 'wipeAll', res: async () => { for (const u of allUnits()) if (live(u)) await destroy(u); } });
 X('angelic_host', 'Angelic Host', 'Spell', 4, 1, null, null, 'R', 'Create three 1/1 Spirit units with Flying. Gain 3 life.', { ai: 'tokens', aiVal: 5.5, res: async p => { for (let i = 0; i < 3; i++) await mkToken(p, 'spirit'); gainLife(p, 3); } });
 X('guardian_seraph', 'Guardian Seraph', 'Unit', 4, 1, 4, 4, 'R', 'Flying. Your other units get +1 Power and +1 Health.', { kw: ['flying'], aura: { p: 1, h: 1 } });
-X('righteous_fury', 'Righteous Fury', 'Reaction', 2, 1, null, null, 'R', 'Play when your opponent declares attackers. Destroy an attacking unit with 4 or more Power.', reactKill('Righteous Fury', u => stats(u).p >= 4, 'an attacking unit with 4 or more Power'));
+X('righteous_fury', "Oathbreaker's End", 'Reaction', 2, 1, null, null, 'R', 'Play when your opponent declares attackers. Destroy an attacking unit with 4 or more Power.', reactKill("Oathbreaker's End", u => stats(u).p >= 4, 'an attacking unit with 4 or more Power'));
 X('knight_commander_alric', 'Knight-Commander Alric', 'Unit', 4, 1, 4, 4, 'R', 'When this enters play, create two 1/1 Squire units. Your Squires get +1 Power and +1 Health.', { enter: enterTokens('squire', 2), aura: { p: 1, h: 1, when: u => u.token === 'squire' } });
 X('temple_of_sun', 'Temple of the Sun', 'Relic', 3, 1, null, null, 'R', 'Your units get +1 Health. At the start of your turn, gain 1 life.', { aura: { h: 1 }, startTurn: async p => gainLife(p, 1) });
 X('solenne_avatar', 'Solenne, Avatar of Dawn', 'Unit', 5, 2, 6, 6, 'L', 'Flying, Drain. Your other units get +1 Power and +1 Health.', { kw: ['flying', 'drain'], aura: { p: 1, h: 1 } });

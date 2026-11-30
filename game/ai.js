@@ -284,7 +284,7 @@ const AI_TARGET = {
   destroy: ['Kiss of the Viper', 'Assassination', 'Judgment Light', 'Master of Whispers', 'Trapdoor', 'Snapping Vines', 'Tome of Binding', 'Erase from History', 'Quillstorm', 'Thunderhead Roc'],
   bounce: ['Gust of Return', 'Misdirect', 'Tidal Displacement', 'Sky-Sail Privateer'],
   debuff: ['Glyph of Hesitation', 'Smoke Bomb'],
-  own: ['Stand and Fight', 'Sudden Bloom', 'Korga', 'Toxic Coating', 'War Drummer', 'Wild Growth', 'Thicket Stalker', 'Deeproot Druid', 'Mother Bramblewood'],
+  own: ['Stand and Fight', 'Sudden Bloom', 'Korga', 'Toxic Coating', 'War Drummer', "Sap Surge", 'Thicket Stalker', 'Deeproot Druid', 'Mother Bramblewood'],
 };
 function aiPick(q) {
   const p = q.who, o = O(p);
