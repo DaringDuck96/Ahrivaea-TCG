@@ -336,3 +336,13 @@ button.linkish:hover:not(:disabled) { background: none; color: #fff; }
 .cardmenu button { width: 100%; }
 .cardmenu .linkish { width: auto; align-self: center; }
 .hero .hname { padding-right: 44px; }
+
+/* ----- hero portraits ----- */
+.hero.hasart { background: linear-gradient(90deg, rgba(20,11,6,.96) 0%, rgba(20,11,6,.86) 42%, rgba(20,11,6,.15) 78%, rgba(20,11,6,0) 100%), var(--hart) right -10px top 8% / 66% auto no-repeat, #1a0e07; }
+.hero.hasart .who, .hero.hasart .pw, .hero.hasart .awk, .hero.hasart .zones { text-shadow: 0 1px 2px #000; }
+.hero.hasart .life { text-shadow: 0 2px 6px #000, 0 0 2px #000; }
+.hport { display: block; width: 46px; height: 46px; border-radius: 50%; background: center 15% / cover no-repeat; border: 2px solid var(--fc); box-shadow: 0 2px 6px rgba(0,0,0,.6); flex: 0 0 auto; }
+.facbtn .hport { margin: 0 auto 6px; width: 54px; height: 54px; }
+.herobox:has(.hport) { display: grid; grid-template-columns: auto 1fr; column-gap: 10px; align-items: center; }
+.herobox .hport { grid-row: span 3; }
+.herobox:has(.hport) .mini { justify-self: start; }

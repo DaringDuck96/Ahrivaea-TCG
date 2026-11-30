@@ -66,6 +66,8 @@ function candCls(o, zone) {
   return '';
 }
 
+// Hero portraits: public/art/heroes/<faction>.webp
+function heroArtUrl(f) { return typeof HERO_ART !== 'undefined' && HERO_ART.has(f.toLowerCase()) ? `url('art/heroes/${f.toLowerCase()}.webp')` : ''; }
 function heroHTML(i, isTop) {
   const pl = P(i), h = HEROES[pl.fac], q = G.pending;
   const cand = q && q.kind === 'pick' && q.players && q.players.includes(i);
@@ -74,7 +76,7 @@ function heroHTML(i, isTop) {
   const L = mine ? legalMain(i) : null;
   const power = L ? `<button data-act="power" ${L.power ? '' : 'disabled'} title="Once per turn">Hero power (${pc}): ${esc(pw.label)}</button>`
     : `Hero power (${pc}): ${esc(pw.label)}${pl.hero.used && G.active === i ? ' <span class="muted">(used this turn)</span>' : ''}`;
-  return `<div class="hero ${cand ? 'cand' : ''}" style="--fc:${FAC[pl.fac].c}" data-act="player" data-p="${i}">`
+  return `<div class="hero ${cand ? 'cand' : ''} ${heroArtUrl(pl.fac) ? 'hasart' : ''}" style="--fc:${FAC[pl.fac].c};${heroArtUrl(pl.fac) ? `--hart:${heroArtUrl(pl.fac)}` : ''}" data-act="player" data-p="${i}">`
     + `<div class="life ${pl.life <= 5 ? 'low' : ''}" title="Life">${pl.life}</div>`
     + `<div class="hname">${esc(h.name)}${pl.hero.awakened ? '<span class="badge-aw">Awakened</span>' : ''}</div>`
     + `<div class="who">${esc(pl.name)}, ${pl.fac}${G.active === i ? ' (their turn)' : ''}</div>`

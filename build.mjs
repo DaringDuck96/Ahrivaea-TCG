@@ -18,7 +18,9 @@ const css = read('game/style.css').replace('TABLE_IMG', `"data:image/jpeg;base64
 // Card art: drop public/art/<card id>.webp and rebuild; cards without art show a faction placeholder.
 const artDir = new URL('public/art/', import.meta.url);
 const artIds = existsSync(artDir) ? readdirSync(artDir).filter(f => f.endsWith('.webp')).map(f => f.slice(0, -5)) : [];
-const js = `const CARD_ART = new Set(${JSON.stringify(artIds)});\n` + ['game/cards.js', 'game/expansion.js', 'game/engine.js', 'game/replay.js', 'game/client.js', 'game/ui.js'].map(read).join('\n');
+const heroDir = new URL('public/art/heroes/', import.meta.url);
+const heroArt = existsSync(heroDir) ? readdirSync(heroDir).filter(f => f.endsWith('.webp')).map(f => f.slice(0, -5)) : [];
+const js = `const CARD_ART = new Set(${JSON.stringify(artIds)});\nconst HERO_ART = new Set(${JSON.stringify(heroArt)});\n` + ['game/cards.js', 'game/expansion.js', 'game/engine.js', 'game/replay.js', 'game/client.js', 'game/ui.js'].map(read).join('\n');
 writeFileSync(new URL('public/index.html', import.meta.url), `<!DOCTYPE html>
 <html lang="en">
 <head>

@@ -343,6 +343,16 @@ button.linkish:hover:not(:disabled) { background: none; color: #fff; }
 .cardmenu button { width: 100%; }
 .cardmenu .linkish { width: auto; align-self: center; }
 .hero .hname { padding-right: 44px; }
+
+/* ----- hero portraits ----- */
+.hero.hasart { background: linear-gradient(90deg, rgba(20,11,6,.96) 0%, rgba(20,11,6,.86) 42%, rgba(20,11,6,.15) 78%, rgba(20,11,6,0) 100%), var(--hart) right -10px top 8% / 66% auto no-repeat, #1a0e07; }
+.hero.hasart .who, .hero.hasart .pw, .hero.hasart .awk, .hero.hasart .zones { text-shadow: 0 1px 2px #000; }
+.hero.hasart .life { text-shadow: 0 2px 6px #000, 0 0 2px #000; }
+.hport { display: block; width: 46px; height: 46px; border-radius: 50%; background: center 15% / cover no-repeat; border: 2px solid var(--fc); box-shadow: 0 2px 6px rgba(0,0,0,.6); flex: 0 0 auto; }
+.facbtn .hport { margin: 0 auto 6px; width: 54px; height: 54px; }
+.herobox:has(.hport) { display: grid; grid-template-columns: auto 1fr; column-gap: 10px; align-items: center; }
+.herobox .hport { grid-row: span 3; }
+.herobox:has(.hport) .mini { justify-self: start; }
 </style>
 </head>
 <body>
@@ -350,6 +360,7 @@ button.linkish:hover:not(:disabled) { background: none; color: #fff; }
 <script>
 "use strict";
 const CARD_ART = new Set([]);
+const HERO_ART = new Set(["warbound"]);
 // ================= CARD DATA =================
 const FAC = {
   Warbound:     { s: '⚔️', c: '#b8412f' },
@@ -1647,7 +1658,7 @@ function authHTML() {
   <div class="authtabs"><button class="${mode === 'login' ? '' : 'ghost'}" data-act="authmode" data-m="login">Log in</button><button class="${mode === 'signup' ? '' : 'ghost'}" data-act="authmode" data-m="signup">Create account</button></div>
   <form class="seat" data-form="${mode}"><label for="accname">Player name</label><input id="accname" autocomplete="username" maxlength="20" value="${esc(VIEW.signName || '')}">
   <label for="accpass">Password${mode === 'signup' ? ' (at least 8 characters)' : ''}</label><input id="accpass" type="password" autocomplete="${mode === 'login' ? 'current-password' : 'new-password'}" ${mode === 'signup' ? 'minlength="8"' : ''}>
-  ${mode === 'signup' ? `<label>Choose your Starter Deck (${ECONF().starterPrice} Sol)</label><div class="facpick">${facs.map(f => `<button type="button" class="facbtn ${f === pick ? 'on' : ''}" style="--fc:${FAC[f].c}" data-act="signfac" data-f="${f}"><b>${f}</b><span>${esc(HEROES[f].name)}</span><em>${ECONF().starterPrice} Sol</em></button>`).join('')}</div><div class="hp">${heroPreview(pick)} You get 40 cards and a ready-to-play deck. Starter cards can never be sold, so you always keep a playable deck.</div>` : ''}
+  ${mode === 'signup' ? `<label>Choose your Starter Deck (${ECONF().starterPrice} Sol)</label><div class="facpick">${facs.map(f => `<button type="button" class="facbtn ${f === pick ? 'on' : ''}" style="--fc:${FAC[f].c}" data-act="signfac" data-f="${f}">${heroArtUrl(f) ? `<span class="hport" style="background-image:${heroArtUrl(f)}"></span>` : ''}<b>${f}</b><span>${esc(HEROES[f].name)}</span><em>${ECONF().starterPrice} Sol</em></button>`).join('')}</div><div class="hp">${heroPreview(pick)} You get 40 cards and a ready-to-play deck. Starter cards can never be sold, so you always keep a playable deck.</div>` : ''}
   <button type="submit" ${BUSY ? 'disabled' : ''}>${mode === 'login' ? 'Log in' : `Create account and buy the ${pick} Starter Deck`}</button></form></div>`;
 }
 function homeHTML() {
@@ -1726,7 +1737,7 @@ function editHTML() {
   <aside class="bside">
     <div id="bpreview" class="bpreview"><div class="hint">Hover a card to see it full size.</div></div>
     <input id="deckname" class="dname" value="${esc(d.name)}" maxlength="40" aria-label="Deck name">
-    ${d.fac ? `<div class="herobox" style="--fc:${FAC[d.fac].c}"><b>${esc(HEROES[d.fac].name)}</b><span>${d.fac} hero, ${HEROES[d.fac].life} life</span><button class="mini ghost" data-act="clearhero">Change hero</button></div>`
+    ${d.fac ? `<div class="herobox" style="--fc:${FAC[d.fac].c}">${heroArtUrl(d.fac) ? `<span class="hport" style="background-image:${heroArtUrl(d.fac)}"></span>` : ''}<b>${esc(HEROES[d.fac].name)}</b><span>${d.fac} hero, ${HEROES[d.fac].life} life</span><button class="mini ghost" data-act="clearhero">Change hero</button></div>`
       : `<div class="herobox empty"><b>Choose a hero</b><span>Or click any card to use its faction's hero.</span><div class="heropick">${Object.keys(HEROES).map(x => `<button class="mini" style="--fc:${FAC[x].c}" data-act="sethero" data-f="${x}">${x}</button>`).join('')}</div></div>`}
     <div class="bcount"><span class="count ${n === E.deckSize ? 'ok' : ''}">${n}/${E.deckSize}</span><span class="muted small">${pr.length ? esc(pr.join(', ')) : 'Ready to play'}</span></div>
     ${d.fac ? `<div class="manarow" style="--fc:${FAC[d.fac].c}"><span><b>${esc(MANA_NAMES[d.fac])}</b> <span class="muted small">Mana, you own ${owned(MANA[d.fac])}</span></span><span class="stepper"><button class="mini ghost" data-act="mana" data-d="-1" ${deckMana(d) <= 0 ? 'disabled' : ''} aria-label="One fewer Mana card">−</button><b>${deckMana(d)}</b><button class="mini ghost" data-act="mana" data-d="1" ${deckMana(d) >= Math.min(ECONF().maxMana, owned(MANA[d.fac])) ? 'disabled' : ''} aria-label="One more Mana card">+</button></span></div>${owned(MANA[d.fac]) < ECONF().maxMana ? `<button class="linkbtn small" data-act="nav" data-to="shop">Get more ${esc(MANA_NAMES[d.fac])} free in the Shop</button>` : ''}` : ''}
@@ -1768,7 +1779,7 @@ function shopHTML() {
   <div class="facpick">${Object.keys(HEROES).map(f => { const have = owned(MANA[f]), full = have >= E.maxMana; return `<button class="facbtn" style="--fc:${FAC[f].c}" data-act="freemana" data-f="${f}" ${full || BUSY ? 'disabled' : ''}><b>${esc(MANA_NAMES[f])}</b><span>${f} Mana. You have ${have}.</span><em>${full ? 'You have the most a deck can use' : `Get ${Math.min(E.freeMana, E.maxMana - have)} free`}</em></button>`; }).join('')}</div>
   <h2 class="h2">Starter Decks: ${E.starterPrice} Sol each</h2>
   <p class="sub small">40 cards from one faction and a ready-to-play deck. Starter Deck cards can't be sold.</p>
-  <div class="facpick">${Object.keys(HEROES).map(f => `<button class="facbtn" style="--fc:${FAC[f].c}" data-act="buystarter" data-f="${f}" ${ACC.sol >= E.starterPrice && !BUSY ? '' : 'disabled'}><b>${f}</b><span>${esc(HEROES[f].name)}</span><em>Buy for ${E.starterPrice} Sol</em></button>`).join('')}</div>
+  <div class="facpick">${Object.keys(HEROES).map(f => `<button class="facbtn" style="--fc:${FAC[f].c}" data-act="buystarter" data-f="${f}" ${ACC.sol >= E.starterPrice && !BUSY ? '' : 'disabled'}>${heroArtUrl(f) ? `<span class="hport" style="background-image:${heroArtUrl(f)}"></span>` : ''}<b>${f}</b><span>${esc(HEROES[f].name)}</span><em>Buy for ${E.starterPrice} Sol</em></button>`).join('')}</div>
   ${ACC.sol < E.starterPrice ? `<p class="muted small">You need ${E.starterPrice - ACC.sol} more Sol for a Starter Deck.</p>` : ''}</div>`;
 }
 function adminHTML() {
@@ -1926,6 +1937,8 @@ function candCls(o, zone) {
   return '';
 }
 
+// Hero portraits: public/art/heroes/<faction>.webp
+function heroArtUrl(f) { return typeof HERO_ART !== 'undefined' && HERO_ART.has(f.toLowerCase()) ? `url('art/heroes/${f.toLowerCase()}.webp')` : ''; }
 function heroHTML(i, isTop) {
   const pl = P(i), h = HEROES[pl.fac], q = G.pending;
   const cand = q && q.kind === 'pick' && q.players && q.players.includes(i);
@@ -1934,7 +1947,7 @@ function heroHTML(i, isTop) {
   const L = mine ? legalMain(i) : null;
   const power = L ? `<button data-act="power" ${L.power ? '' : 'disabled'} title="Once per turn">Hero power (${pc}): ${esc(pw.label)}</button>`
     : `Hero power (${pc}): ${esc(pw.label)}${pl.hero.used && G.active === i ? ' <span class="muted">(used this turn)</span>' : ''}`;
-  return `<div class="hero ${cand ? 'cand' : ''}" style="--fc:${FAC[pl.fac].c}" data-act="player" data-p="${i}">`
+  return `<div class="hero ${cand ? 'cand' : ''} ${heroArtUrl(pl.fac) ? 'hasart' : ''}" style="--fc:${FAC[pl.fac].c};${heroArtUrl(pl.fac) ? `--hart:${heroArtUrl(pl.fac)}` : ''}" data-act="player" data-p="${i}">`
     + `<div class="life ${pl.life <= 5 ? 'low' : ''}" title="Life">${pl.life}</div>`
     + `<div class="hname">${esc(h.name)}${pl.hero.awakened ? '<span class="badge-aw">Awakened</span>' : ''}</div>`
     + `<div class="who">${esc(pl.name)}, ${pl.fac}${G.active === i ? ' (their turn)' : ''}</div>`
