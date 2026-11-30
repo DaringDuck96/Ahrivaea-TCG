@@ -1,0 +1,690 @@
+[
+ {
+  "batch": 1,
+  "kind": "grid",
+  "faction": "Warbound",
+  "cells": [
+   "war_drummer",
+   "firebrand_bolt",
+   "raider_outrider",
+   "shieldbreaker_brute"
+  ],
+  "names": [
+   "War Drummer",
+   "Firebrand Bolt",
+   "Raider Outrider",
+   "Shieldbreaker Brute"
+  ],
+  "prompt": "Create one wide landscape image, 1536 x 1024 pixels, divided into a 2 x 2 grid of four separate fantasy card illustrations with thin, straight black lines between the panels. Style for every panel: a painterly, highly detailed dark-fantasy oil painting with dramatic, cinematic golden-hour lighting, rich colour and gritty texture, like a premium trading-card illustration. Setting and palette: crimson war banners, embers and smoke, scorched mountain battlefields under a burning sunset; reds, oranges, iron and gold. Warbound warriors are humans, orcs and ogres. No text, letters, numbers, logos, signatures, borders or card frames anywhere. Each panel is its own complete painting that fills its panel edge to edge; keep the main subject centred with a little space around it. Top-left panel: a young war drummer pounding a huge hide drum on a ridge, sticks raised, warriors charging past below. Top-right panel: a battle-mage hurling a crackling bolt of fire from an outstretched hand, sparks streaming. Bottom-left panel: a lightly armoured raider galloping at full speed on a lean horse, red scarf streaming, spear lowered. Bottom-right panel: a hulking orc brute smashing through a wooden shield wall with a heavy iron maul, splinters flying."
+ },
+ {
+  "batch": 2,
+  "kind": "grid",
+  "faction": "Warbound",
+  "cells": [
+   "pit_fighter",
+   "battle_cry",
+   "sudden_riposte",
+   "stand_and_fight"
+  ],
+  "names": [
+   "Pit Fighter",
+   "Roar of the Banner",
+   "Sudden Riposte",
+   "Stand and Fight"
+  ],
+  "prompt": "Create one wide landscape image, 1536 x 1024 pixels, divided into a 2 x 2 grid of four separate fantasy card illustrations with thin, straight black lines between the panels. Style for every panel: a painterly, highly detailed dark-fantasy oil painting with dramatic, cinematic golden-hour lighting, rich colour and gritty texture, like a premium trading-card illustration. Setting and palette: crimson war banners, embers and smoke, scorched mountain battlefields under a burning sunset; reds, oranges, iron and gold. Warbound warriors are humans, orcs and ogres. No text, letters, numbers, logos, signatures, borders or card frames anywhere. Each panel is its own complete painting that fills its panel edge to edge; keep the main subject centred with a little space around it. Top-left panel: a scarred, bare-chested gladiator in a dusty fighting pit with twin short blades, a crowd in shadow behind. Top-right panel: a crowd of warriors roaring with weapons raised beneath a huge crimson banner. Bottom-left panel: a duelist twisting aside from a charging attacker and striking back with a flashing blade. Bottom-right panel: a lone soldier planting her feet and raising her shield against an oncoming charge, dust swirling."
+ },
+ {
+  "batch": 3,
+  "kind": "grid",
+  "faction": "Warbound",
+  "cells": [
+   "banner_sergeant",
+   "ashblade_duelist",
+   "warcallers_horn",
+   "flame_volley"
+  ],
+  "names": [
+   "Banner Sergeant",
+   "Ashblade Duelist",
+   "Warcaller's Horn",
+   "Flame Volley"
+  ],
+  "prompt": "Create one wide landscape image, 1536 x 1024 pixels, divided into a 2 x 2 grid of four separate fantasy card illustrations with thin, straight black lines between the panels. Style for every panel: a painterly, highly detailed dark-fantasy oil painting with dramatic, cinematic golden-hour lighting, rich colour and gritty texture, like a premium trading-card illustration. Setting and palette: crimson war banners, embers and smoke, scorched mountain battlefields under a burning sunset; reds, oranges, iron and gold. Warbound warriors are humans, orcs and ogres. No text, letters, numbers, logos, signatures, borders or card frames anywhere. Each panel is its own complete painting that fills its panel edge to edge; keep the main subject centred with a little space around it. Top-left panel: a grizzled sergeant in heavy armour holding a tall red banner aloft, shouting orders. Top-right panel: a lithe swordswoman whose sword glows like hot coals, ash drifting around her. Bottom-left panel: an ornate curved war horn of bone and bronze resting on a war table, red tassels, embers in the air. Bottom-right panel: a wave of flaming arrows arcing across a darkening sky over a battlefield."
+ },
+ {
+  "batch": 4,
+  "kind": "grid",
+  "faction": "Warbound",
+  "cells": [
+   "iron_tusk_charger",
+   "ravager_captain",
+   "warpath",
+   "skyfire_wyvern"
+  ],
+  "names": [
+   "Iron-Tusk Charger",
+   "Ravager Captain",
+   "Warpath",
+   "Skyfire Wyvern"
+  ],
+  "prompt": "Create one wide landscape image, 1536 x 1024 pixels, divided into a 2 x 2 grid of four separate fantasy card illustrations with thin, straight black lines between the panels. Style for every panel: a painterly, highly detailed dark-fantasy oil painting with dramatic, cinematic golden-hour lighting, rich colour and gritty texture, like a premium trading-card illustration. Setting and palette: crimson war banners, embers and smoke, scorched mountain battlefields under a burning sunset; reds, oranges, iron and gold. Warbound warriors are humans, orcs and ogres. No text, letters, numbers, logos, signatures, borders or card frames anywhere. Each panel is its own complete painting that fills its panel edge to edge; keep the main subject centred with a little space around it. Top-left panel: a massive armoured boar with iron-capped tusks charging, an orc rider gripping its reins. Top-right panel: a brutal orc captain in spiked armour with a cleaver, standing before a burning gate. Bottom-left panel: a column of warriors marching along a road of fire and smoke toward a distant fortress. Bottom-right panel: a red-scaled wyvern diving through smoke with flame trailing from its jaws."
+ },
+ {
+  "batch": 5,
+  "kind": "grid",
+  "faction": "Warbound",
+  "cells": [
+   "siegebreaker_ogre",
+   "final_assault",
+   "emberhorn_dragon",
+   "bloodfire_shard"
+  ],
+  "names": [
+   "Siegebreaker Ogre",
+   "Final Assault",
+   "Emberhorn Dragon",
+   "Bloodfire Shard"
+  ],
+  "prompt": "Create one wide landscape image, 1536 x 1024 pixels, divided into a 2 x 2 grid of four separate fantasy card illustrations with thin, straight black lines between the panels. Style for every panel: a painterly, highly detailed dark-fantasy oil painting with dramatic, cinematic golden-hour lighting, rich colour and gritty texture, like a premium trading-card illustration. Setting and palette: crimson war banners, embers and smoke, scorched mountain battlefields under a burning sunset; reds, oranges, iron and gold. Warbound warriors are humans, orcs and ogres. No text, letters, numbers, logos, signatures, borders or card frames anywhere. Each panel is its own complete painting that fills its panel edge to edge; keep the main subject centred with a little space around it. Top-left panel: a giant ogre swinging a tree-trunk battering ram into a castle gate. Top-right panel: an army surging up a hill in a final charge, banners and fire, a vast sunset behind. Bottom-left panel: a great dragon with horns glowing like embers, wings spread, breathing fire over a battlefield. Bottom-right panel: a glowing blood-red crystal shard pulsing with inner fire, resting on scorched black rock, embers rising."
+ },
+ {
+  "batch": 6,
+  "kind": "grid",
+  "faction": "Warbound",
+  "cells": [
+   "ignara_dragon_queen",
+   "red_banner_unfurled",
+   "warlord_grimjaw",
+   "phoenix_hatchling"
+  ],
+  "names": [
+   "Ignara, Dragon Queen",
+   "The Red Banner Unfurled",
+   "Warlord Grimjaw",
+   "Phoenix Hatchling"
+  ],
+  "prompt": "Create one wide landscape image, 1536 x 1024 pixels, divided into a 2 x 2 grid of four separate fantasy card illustrations with thin, straight black lines between the panels. Style for every panel: a painterly, highly detailed dark-fantasy oil painting with dramatic, cinematic golden-hour lighting, rich colour and gritty texture, like a premium trading-card illustration. Setting and palette: crimson war banners, embers and smoke, scorched mountain battlefields under a burning sunset; reds, oranges, iron and gold. Warbound warriors are humans, orcs and ogres. No text, letters, numbers, logos, signatures, borders or card frames anywhere. Each panel is its own complete painting that fills its panel edge to edge; keep the main subject centred with a little space around it. Top-left panel: a colossal crimson dragon queen with a crown of flaming horns, perched on a volcanic peak, wings blotting out the sun. Top-right panel: an enormous tattered crimson war banner unfurling in the wind above a mountain fortress, warriors gathering below. Bottom-left panel: a huge one-eyed orc warlord with an iron jaw and a massive cleaver, leading a horde across a battlefield. Bottom-right panel: a small phoenix chick bursting from a cracked, glowing egg in a nest of embers."
+ },
+ {
+  "batch": 7,
+  "kind": "grid",
+  "faction": "Farstrider",
+  "cells": [
+   "cloud_scout",
+   "phantom_duelist",
+   "second_thoughts",
+   "windward_courier"
+  ],
+  "names": [
+   "Cloud Scout",
+   "Phantom Duelist",
+   "Turn of the Wind",
+   "Windward Courier"
+  ],
+  "prompt": "Create one wide landscape image, 1536 x 1024 pixels, divided into a 2 x 2 grid of four separate fantasy card illustrations with thin, straight black lines between the panels. Style for every panel: a painterly, highly detailed dark-fantasy oil painting with dramatic, cinematic golden-hour lighting, rich colour and gritty texture, like a premium trading-card illustration. Setting and palette: wind-swept skies, sailing airships, storm clouds and sea cliffs; deep blues, silver and white, with sunlight breaking through cloud. No text, letters, numbers, logos, signatures, borders or card frames anywhere. Each panel is its own complete painting that fills its panel edge to edge; keep the main subject centred with a little space around it. Top-left panel: a young scout gliding through the clouds on a small kite-wing, spyglass in hand. Top-right panel: a translucent, ghostly fencer made of mist, rapier raised, shimmering at the edges. Bottom-left panel: a gust of wind snatching a spell's sparks out of a mage's hands and scattering them. Bottom-right panel: a messenger riding a large blue-feathered bird with a satchel of letters, soaring over sea cliffs."
+ },
+ {
+  "batch": 8,
+  "kind": "grid",
+  "faction": "Farstrider",
+  "cells": [
+   "skyhook_corsair",
+   "gust_of_return",
+   "misdirect",
+   "wandering_cartographer"
+  ],
+  "names": [
+   "Skyhook Corsair",
+   "Gust of Return",
+   "Misdirect",
+   "Wandering Cartographer"
+  ],
+  "prompt": "Create one wide landscape image, 1536 x 1024 pixels, divided into a 2 x 2 grid of four separate fantasy card illustrations with thin, straight black lines between the panels. Style for every panel: a painterly, highly detailed dark-fantasy oil painting with dramatic, cinematic golden-hour lighting, rich colour and gritty texture, like a premium trading-card illustration. Setting and palette: wind-swept skies, sailing airships, storm clouds and sea cliffs; deep blues, silver and white, with sunlight breaking through cloud. No text, letters, numbers, logos, signatures, borders or card frames anywhere. Each panel is its own complete painting that fills its panel edge to edge; keep the main subject centred with a little space around it. Top-left panel: a sky pirate swinging between airships on a grappling hook, cutlass drawn. Top-right panel: a sudden whirlwind lifting a surprised warrior off his feet and sweeping him away. Bottom-left panel: an illusionist sweeping a cloak as a charging knight strikes a mirage that dissolves into mist. Bottom-right panel: a traveller in a long coat with rolled maps, standing on a cliff edge sketching distant lands."
+ },
+ {
+  "batch": 9,
+  "kind": "grid",
+  "faction": "Farstrider",
+  "cells": [
+   "study_the_winds",
+   "veilstep_rogue",
+   "stormglass_seer",
+   "counterwind"
+  ],
+  "names": [
+   "Study the Winds",
+   "Veilstep Rogue",
+   "Stormglass Seer",
+   "Counterwind"
+  ],
+  "prompt": "Create one wide landscape image, 1536 x 1024 pixels, divided into a 2 x 2 grid of four separate fantasy card illustrations with thin, straight black lines between the panels. Style for every panel: a painterly, highly detailed dark-fantasy oil painting with dramatic, cinematic golden-hour lighting, rich colour and gritty texture, like a premium trading-card illustration. Setting and palette: wind-swept skies, sailing airships, storm clouds and sea cliffs; deep blues, silver and white, with sunlight breaking through cloud. No text, letters, numbers, logos, signatures, borders or card frames anywhere. Each panel is its own complete painting that fills its panel edge to edge; keep the main subject centred with a little space around it. Top-left panel: a scholar on a windy tower top reading streams of glowing wind currents. Top-right panel: a cloaked rogue stepping half out of a shimmering curtain of mist, turning invisible. Bottom-left panel: a seer holding a glass orb with a tiny storm inside, lightning reflected in her eyes. Bottom-right panel: a mage throwing up a wall of howling wind that blows an incoming spell apart."
+ },
+ {
+  "batch": 10,
+  "kind": "grid",
+  "faction": "Farstrider",
+  "cells": [
+   "compass_far_roads",
+   "sky_sail_privateer",
+   "mistweaver",
+   "tidal_displacement"
+  ],
+  "names": [
+   "Compass of the Far Roads",
+   "Sky-Sail Privateer",
+   "Mistweaver",
+   "Tidal Displacement"
+  ],
+  "prompt": "Create one wide landscape image, 1536 x 1024 pixels, divided into a 2 x 2 grid of four separate fantasy card illustrations with thin, straight black lines between the panels. Style for every panel: a painterly, highly detailed dark-fantasy oil painting with dramatic, cinematic golden-hour lighting, rich colour and gritty texture, like a premium trading-card illustration. Setting and palette: wind-swept skies, sailing airships, storm clouds and sea cliffs; deep blues, silver and white, with sunlight breaking through cloud. No text, letters, numbers, logos, signatures, borders or card frames anywhere. Each panel is its own complete painting that fills its panel edge to edge; keep the main subject centred with a little space around it. Top-left panel: an ornate brass and silver compass whose needle glows blue, resting on an old sea chart. Top-right panel: a privateer captain at the helm of a sleek sailing airship among the clouds. Bottom-left panel: a sorceress weaving threads of mist into a ghostly double of the warrior beside her. Bottom-right panel: a giant wave sweeping two warriors off a rocky shore."
+ },
+ {
+  "batch": 11,
+  "kind": "grid",
+  "faction": "Farstrider",
+  "cells": [
+   "ponder_horizon",
+   "thunderhead_roc",
+   "storm_of_leaving",
+   "leviathan_far_sky"
+  ],
+  "names": [
+   "Ponder the Horizon",
+   "Thunderhead Roc",
+   "Storm of Leaving",
+   "Leviathan of the Far Sky"
+  ],
+  "prompt": "Create one wide landscape image, 1536 x 1024 pixels, divided into a 2 x 2 grid of four separate fantasy card illustrations with thin, straight black lines between the panels. Style for every panel: a painterly, highly detailed dark-fantasy oil painting with dramatic, cinematic golden-hour lighting, rich colour and gritty texture, like a premium trading-card illustration. Setting and palette: wind-swept skies, sailing airships, storm clouds and sea cliffs; deep blues, silver and white, with sunlight breaking through cloud. No text, letters, numbers, logos, signatures, borders or card frames anywhere. Each panel is its own complete painting that fills its panel edge to edge; keep the main subject centred with a little space around it. Top-left panel: a lone figure sitting on a cliff at dawn, gazing out over an endless sea and sky. Top-right panel: a gigantic roc with storm-grey wings crackling with lightning, flying through thunderclouds. Bottom-left panel: a vast storm with a spiralling vortex sweeping an army away across a plain. Bottom-right panel: a colossal whale-like creature swimming through the clouds, tiny airships beside it."
+ },
+ {
+  "batch": 12,
+  "kind": "grid",
+  "faction": "Farstrider",
+  "cells": [
+   "skywind_shard",
+   "queen_endless_sky",
+   "sky_citadel",
+   "tidebreaker_wyrm"
+  ],
+  "names": [
+   "Skywind Shard",
+   "Queen of the Endless Sky",
+   "The Sky Citadel",
+   "Tidebreaker Wyrm"
+  ],
+  "prompt": "Create one wide landscape image, 1536 x 1024 pixels, divided into a 2 x 2 grid of four separate fantasy card illustrations with thin, straight black lines between the panels. Style for every panel: a painterly, highly detailed dark-fantasy oil painting with dramatic, cinematic golden-hour lighting, rich colour and gritty texture, like a premium trading-card illustration. Setting and palette: wind-swept skies, sailing airships, storm clouds and sea cliffs; deep blues, silver and white, with sunlight breaking through cloud. No text, letters, numbers, logos, signatures, borders or card frames anywhere. Each panel is its own complete painting that fills its panel edge to edge; keep the main subject centred with a little space around it. Top-left panel: a glowing pale-blue crystal shard with wisps of wind swirling around it, floating above a sea of clouds. Top-right panel: a regal winged queen in silver armour hovering above the clouds, storm winds swirling from her outstretched arms. Bottom-left panel: a gleaming white citadel floating high above the clouds, waterfalls spilling off its edges. Bottom-right panel: a sea-blue serpent dragon bursting up out of crashing ocean waves into the sky."
+ },
+ {
+  "batch": 13,
+  "kind": "grid",
+  "faction": "Wildborn",
+  "cells": [
+   "mossling",
+   "thornpup",
+   "wild_growth",
+   "grove_tender"
+  ],
+  "names": [
+   "Mossling",
+   "Thornpup",
+   "Sap Surge",
+   "Grove Tender"
+  ],
+  "prompt": "Create one wide landscape image, 1536 x 1024 pixels, divided into a 2 x 2 grid of four separate fantasy card illustrations with thin, straight black lines between the panels. Style for every panel: a painterly, highly detailed dark-fantasy oil painting with dramatic, cinematic golden-hour lighting, rich colour and gritty texture, like a premium trading-card illustration. Setting and palette: ancient overgrown forests, giant roots, moss and wild beasts; deep greens and earthy browns with shafts of warm amber light. No text, letters, numbers, logos, signatures, borders or card frames anywhere. Each panel is its own complete painting that fills its panel edge to edge; keep the main subject centred with a little space around it. Top-left panel: a small, round, moss-covered forest sprite with leaf ears, sitting on a mushroom. Top-right panel: a playful wolf pup with thorny vines growing along its back, in a sunlit glade. Bottom-left panel: glowing golden sap surging up through the roots and trunk of a tree. Bottom-right panel: a gentle druid watering glowing saplings in a forest clearing."
+ },
+ {
+  "batch": 14,
+  "kind": "grid",
+  "faction": "Wildborn",
+  "cells": [
+   "ironbark_bear",
+   "pack_stalker",
+   "sudden_bloom",
+   "seed_the_earth"
+  ],
+  "names": [
+   "Ironbark Bear",
+   "Pack Stalker",
+   "Sudden Bloom",
+   "Seed the Earth"
+  ],
+  "prompt": "Create one wide landscape image, 1536 x 1024 pixels, divided into a 2 x 2 grid of four separate fantasy card illustrations with thin, straight black lines between the panels. Style for every panel: a painterly, highly detailed dark-fantasy oil painting with dramatic, cinematic golden-hour lighting, rich colour and gritty texture, like a premium trading-card illustration. Setting and palette: ancient overgrown forests, giant roots, moss and wild beasts; deep greens and earthy browns with shafts of warm amber light. No text, letters, numbers, logos, signatures, borders or card frames anywhere. Each panel is its own complete painting that fills its panel edge to edge; keep the main subject centred with a little space around it. Top-left panel: a huge bear with bark-like armour on its hide, rearing up on its hind legs and roaring. Top-right panel: a lean grey wolf stalking low through ferns, eyes glowing, its pack behind it. Bottom-left panel: flowers and vines exploding into bloom around a warrior, wrapping her in green light. Bottom-right panel: a druid's hand pressing a glowing seed into dark soil, roots spreading outward."
+ },
+ {
+  "batch": 15,
+  "kind": "grid",
+  "faction": "Wildborn",
+  "cells": [
+   "hunters_pounce",
+   "mossback_tortoise",
+   "thicket_stalker",
+   "deeproot_druid"
+  ],
+  "names": [
+   "Hunter's Pounce",
+   "Mossback Tortoise",
+   "Thicket Stalker",
+   "Deeproot Druid"
+  ],
+  "prompt": "Create one wide landscape image, 1536 x 1024 pixels, divided into a 2 x 2 grid of four separate fantasy card illustrations with thin, straight black lines between the panels. Style for every panel: a painterly, highly detailed dark-fantasy oil painting with dramatic, cinematic golden-hour lighting, rich colour and gritty texture, like a premium trading-card illustration. Setting and palette: ancient overgrown forests, giant roots, moss and wild beasts; deep greens and earthy browns with shafts of warm amber light. No text, letters, numbers, logos, signatures, borders or card frames anywhere. Each panel is its own complete painting that fills its panel edge to edge; keep the main subject centred with a little space around it. Top-left panel: a great forest cat leaping from a branch onto its prey, claws out. Top-right panel: an enormous tortoise whose mossy shell carries small trees, plodding through a river. Bottom-left panel: a leopard with leafy camouflage markings creeping through dense thicket. Bottom-right panel: an old druid with roots for legs, grown into the forest floor, eyes closed in meditation."
+ },
+ {
+  "batch": 16,
+  "kind": "grid",
+  "faction": "Wildborn",
+  "cells": [
+   "snapping_vines",
+   "grizzled_mauler",
+   "oakheart_druid",
+   "heart_old_grove"
+  ],
+  "names": [
+   "Snapping Vines",
+   "Grizzled Mauler",
+   "Oakheart Druid",
+   "Heart of the Old Grove"
+  ],
+  "prompt": "Create one wide landscape image, 1536 x 1024 pixels, divided into a 2 x 2 grid of four separate fantasy card illustrations with thin, straight black lines between the panels. Style for every panel: a painterly, highly detailed dark-fantasy oil painting with dramatic, cinematic golden-hour lighting, rich colour and gritty texture, like a premium trading-card illustration. Setting and palette: ancient overgrown forests, giant roots, moss and wild beasts; deep greens and earthy browns with shafts of warm amber light. No text, letters, numbers, logos, signatures, borders or card frames anywhere. Each panel is its own complete painting that fills its panel edge to edge; keep the main subject centred with a little space around it. Top-left panel: thick thorny vines whipping up from the ground and snatching a flying griffin out of the air. Top-right panel: a scarred, massive grizzly bear charging through a forest stream. Bottom-left panel: a tall druid with a staff of living oak, leaves growing from her hair. Bottom-right panel: a giant ancient tree with a glowing green heart visible in its hollow trunk."
+ },
+ {
+  "batch": 17,
+  "kind": "grid",
+  "faction": "Wildborn",
+  "cells": [
+   "thornmaw_wyrm",
+   "call_of_the_wild",
+   "ancient_of_thorns",
+   "worldroot_colossus"
+  ],
+  "names": [
+   "Thornmaw Wyrm",
+   "Song of the Deep Wood",
+   "Ancient of Thorns",
+   "Worldroot Colossus"
+  ],
+  "prompt": "Create one wide landscape image, 1536 x 1024 pixels, divided into a 2 x 2 grid of four separate fantasy card illustrations with thin, straight black lines between the panels. Style for every panel: a painterly, highly detailed dark-fantasy oil painting with dramatic, cinematic golden-hour lighting, rich colour and gritty texture, like a premium trading-card illustration. Setting and palette: ancient overgrown forests, giant roots, moss and wild beasts; deep greens and earthy browns with shafts of warm amber light. No text, letters, numbers, logos, signatures, borders or card frames anywhere. Each panel is its own complete painting that fills its panel edge to edge; keep the main subject centred with a little space around it. Top-left panel: a huge serpent dragon covered in thorns and bark, its jaws full of wooden spikes. Top-right panel: a druid singing in a moonlit forest as animals gather around her, softly glowing. Bottom-left panel: a colossal walking tree giant covered in thorns, towering above the forest canopy. Bottom-right panel: a mountain-sized colossus formed of roots and earth rising from the ground, a forest on its shoulders."
+ },
+ {
+  "batch": 18,
+  "kind": "grid",
+  "faction": "Wildborn",
+  "cells": [
+   "rootheart_shard",
+   "yrsa_heart_wild",
+   "eternal_grove",
+   "awakening_giants"
+  ],
+  "names": [
+   "Rootheart Shard",
+   "Yrsa, Heart of the Wild",
+   "The Eternal Grove",
+   "Awakening of Giants"
+  ],
+  "prompt": "Create one wide landscape image, 1536 x 1024 pixels, divided into a 2 x 2 grid of four separate fantasy card illustrations with thin, straight black lines between the panels. Style for every panel: a painterly, highly detailed dark-fantasy oil painting with dramatic, cinematic golden-hour lighting, rich colour and gritty texture, like a premium trading-card illustration. Setting and palette: ancient overgrown forests, giant roots, moss and wild beasts; deep greens and earthy browns with shafts of warm amber light. No text, letters, numbers, logos, signatures, borders or card frames anywhere. Each panel is its own complete painting that fills its panel edge to edge; keep the main subject centred with a little space around it. Top-left panel: a glowing emerald crystal shard nestled among roots and moss, soft green light. Top-right panel: a fierce, wild-haired druid queen with antlers, riding a giant elk, beasts surrounding her. Bottom-left panel: a timeless sacred grove of glowing white trees with wolves resting beneath them. Bottom-right panel: huge stone-and-moss giants waking up out of the hillsides, earth crumbling off them."
+ },
+ {
+  "batch": 19,
+  "kind": "grid",
+  "faction": "Shadowmarked",
+  "cells": [
+   "alley_cutpurse",
+   "viper_handler",
+   "poisoned_dart",
+   "black_market_deal"
+  ],
+  "names": [
+   "Alley Cutpurse",
+   "Viper Handler",
+   "Poisoned Dart",
+   "Black Market Deal"
+  ],
+  "prompt": "Create one wide landscape image, 1536 x 1024 pixels, divided into a 2 x 2 grid of four separate fantasy card illustrations with thin, straight black lines between the panels. Style for every panel: a painterly, highly detailed dark-fantasy oil painting with dramatic, cinematic golden-hour lighting, rich colour and gritty texture, like a premium trading-card illustration. Setting and palette: rain-slick city alleys and rooftops at night, lanterns and fog, daggers and poisons; blacks and deep greys with sickly green and violet highlights. These are living rogues and assassins: no undead, no skeletons. No text, letters, numbers, logos, signatures, borders or card frames anywhere. Each panel is its own complete painting that fills its panel edge to edge; keep the main subject centred with a little space around it. Top-left panel: a nimble young thief slipping a coin purse off a passer-by in a crowded night market. Top-right panel: a hooded figure with a hissing green viper wrapped around her arm. Bottom-left panel: a blowgun dart with a green, dripping tip frozen mid-flight across a dark street. Bottom-right panel: two shadowy figures trading a glowing pouch over a crate in a candlelit cellar."
+ },
+ {
+  "batch": 20,
+  "kind": "grid",
+  "faction": "Shadowmarked",
+  "cells": [
+   "shadow_lurker",
+   "hired_thug",
+   "smoke_bomb",
+   "toxic_coating"
+  ],
+  "names": [
+   "Shadow Lurker",
+   "Hired Thug",
+   "Smoke Bomb",
+   "Toxic Coating"
+  ],
+  "prompt": "Create one wide landscape image, 1536 x 1024 pixels, divided into a 2 x 2 grid of four separate fantasy card illustrations with thin, straight black lines between the panels. Style for every panel: a painterly, highly detailed dark-fantasy oil painting with dramatic, cinematic golden-hour lighting, rich colour and gritty texture, like a premium trading-card illustration. Setting and palette: rain-slick city alleys and rooftops at night, lanterns and fog, daggers and poisons; blacks and deep greys with sickly green and violet highlights. These are living rogues and assassins: no undead, no skeletons. No text, letters, numbers, logos, signatures, borders or card frames anywhere. Each panel is its own complete painting that fills its panel edge to edge; keep the main subject centred with a little space around it. Top-left panel: a figure crouched motionless in deep shadow under a bridge, only the eyes visible. Top-right panel: a burly thug with a cudgel leaning in a tavern doorway, scarred knuckles. Bottom-left panel: a burst of thick grey smoke filling an alley as a rogue vanishes into it. Bottom-right panel: a gloved hand brushing glistening green poison along the edge of a dagger."
+ },
+ {
+  "batch": 21,
+  "kind": "grid",
+  "faction": "Shadowmarked",
+  "cells": [
+   "informant",
+   "guild_assassin",
+   "leech_blade_duelist",
+   "kiss_of_the_viper"
+  ],
+  "names": [
+   "Informant",
+   "Guild Assassin",
+   "Leech-Blade Duelist",
+   "Kiss of the Viper"
+  ],
+  "prompt": "Create one wide landscape image, 1536 x 1024 pixels, divided into a 2 x 2 grid of four separate fantasy card illustrations with thin, straight black lines between the panels. Style for every panel: a painterly, highly detailed dark-fantasy oil painting with dramatic, cinematic golden-hour lighting, rich colour and gritty texture, like a premium trading-card illustration. Setting and palette: rain-slick city alleys and rooftops at night, lanterns and fog, daggers and poisons; blacks and deep greys with sickly green and violet highlights. These are living rogues and assassins: no undead, no skeletons. No text, letters, numbers, logos, signatures, borders or card frames anywhere. Each panel is its own complete painting that fills its panel edge to edge; keep the main subject centred with a little space around it. Top-left panel: a nervous hooded informant whispering into someone's ear in a dim tavern corner. Top-right panel: an assassin in a dark leather mask crouched on a rooftop ledge with twin daggers. Bottom-left panel: a pale duelist with a curved crimson blade that glows as it drinks blood. Bottom-right panel: a viper striking out of the darkness, fangs glinting with venom."
+ },
+ {
+  "batch": 22,
+  "kind": "grid",
+  "faction": "Shadowmarked",
+  "cells": [
+   "trapdoor",
+   "nightblade_stalker",
+   "thieves_guild_hall",
+   "toxic_fog"
+  ],
+  "names": [
+   "Trapdoor",
+   "Nightblade Stalker",
+   "Thieves' Guild Hall",
+   "Toxic Fog"
+  ],
+  "prompt": "Create one wide landscape image, 1536 x 1024 pixels, divided into a 2 x 2 grid of four separate fantasy card illustrations with thin, straight black lines between the panels. Style for every panel: a painterly, highly detailed dark-fantasy oil painting with dramatic, cinematic golden-hour lighting, rich colour and gritty texture, like a premium trading-card illustration. Setting and palette: rain-slick city alleys and rooftops at night, lanterns and fog, daggers and poisons; blacks and deep greys with sickly green and violet highlights. These are living rogues and assassins: no undead, no skeletons. No text, letters, numbers, logos, signatures, borders or card frames anywhere. Each panel is its own complete painting that fills its panel edge to edge; keep the main subject centred with a little space around it. Top-left panel: a trapdoor springing open beneath a charging soldier on a cobbled street. Top-right panel: a cloaked stalker dropping from a balcony onto a target below, blade drawn. Bottom-left panel: a hidden underground hall full of thieves, maps and stolen treasure, lit by lanterns. Bottom-right panel: a sickly green fog rolling through a city street at night, lanterns dimmed."
+ },
+ {
+  "batch": 23,
+  "kind": "grid",
+  "faction": "Shadowmarked",
+  "cells": [
+   "poisonmaster_varr",
+   "assassination",
+   "master_of_whispers",
+   "guildmaster_unseen"
+  ],
+  "names": [
+   "Poisonmaster Varr",
+   "Assassination",
+   "Master of Whispers",
+   "Guildmaster of the Unseen"
+  ],
+  "prompt": "Create one wide landscape image, 1536 x 1024 pixels, divided into a 2 x 2 grid of four separate fantasy card illustrations with thin, straight black lines between the panels. Style for every panel: a painterly, highly detailed dark-fantasy oil painting with dramatic, cinematic golden-hour lighting, rich colour and gritty texture, like a premium trading-card illustration. Setting and palette: rain-slick city alleys and rooftops at night, lanterns and fog, daggers and poisons; blacks and deep greys with sickly green and violet highlights. These are living rogues and assassins: no undead, no skeletons. No text, letters, numbers, logos, signatures, borders or card frames anywhere. Each panel is its own complete painting that fills its panel edge to edge; keep the main subject centred with a little space around it. Top-left panel: an old alchemist poisoner surrounded by bubbling green vials and snakes. Top-right panel: a single dagger thrust from the shadows behind a guard on a castle wall at night. Bottom-left panel: a masked spymaster seated in shadow, surrounded by whispering cloaked figures. Bottom-right panel: a tall guildmaster in a dark cloak whose face is hidden entirely in shadow, coins and daggers on the table."
+ },
+ {
+  "batch": 24,
+  "kind": "grid",
+  "faction": "Shadowmarked",
+  "cells": [
+   "nightglass_shard",
+   "vex_thousand_faces",
+   "crimson_contract",
+   "death_from_shadows"
+  ],
+  "names": [
+   "Nightglass Shard",
+   "Vex, the Thousand Faces",
+   "The Crimson Contract",
+   "Death from Shadows"
+  ],
+  "prompt": "Create one wide landscape image, 1536 x 1024 pixels, divided into a 2 x 2 grid of four separate fantasy card illustrations with thin, straight black lines between the panels. Style for every panel: a painterly, highly detailed dark-fantasy oil painting with dramatic, cinematic golden-hour lighting, rich colour and gritty texture, like a premium trading-card illustration. Setting and palette: rain-slick city alleys and rooftops at night, lanterns and fog, daggers and poisons; blacks and deep greys with sickly green and violet highlights. These are living rogues and assassins: no undead, no skeletons. No text, letters, numbers, logos, signatures, borders or card frames anywhere. Each panel is its own complete painting that fills its panel edge to edge; keep the main subject centred with a little space around it. Top-left panel: a glowing black glass crystal shard with violet sparks inside, resting on dark velvet. Top-right panel: a shapeshifting assassin whose face shifts between many masks, daggers in hand. Bottom-left panel: a blood-red contract scroll with a wax seal and a dagger stabbed through it. Bottom-right panel: dozens of hidden assassins leaping out of the shadows at once in a moonlit courtyard."
+ },
+ {
+  "batch": 25,
+  "kind": "grid",
+  "faction": "Oathsong",
+  "cells": [
+   "oathsworn_page",
+   "temple_acolyte",
+   "rally_the_faithful",
+   "shieldmaiden"
+  ],
+  "names": [
+   "Oathsworn Page",
+   "Temple Acolyte",
+   "Rally the Faithful",
+   "Shieldmaiden"
+  ],
+  "prompt": "Create one wide landscape image, 1536 x 1024 pixels, divided into a 2 x 2 grid of four separate fantasy card illustrations with thin, straight black lines between the panels. Style for every panel: a painterly, highly detailed dark-fantasy oil painting with dramatic, cinematic golden-hour lighting, rich colour and gritty texture, like a premium trading-card illustration. Setting and palette: sunlit cathedrals and white stone, dawn light, knights and winged guardians; white, ivory and gold with soft radiant light. No text, letters, numbers, logos, signatures, borders or card frames anywhere. Each panel is its own complete painting that fills its panel edge to edge; keep the main subject centred with a little space around it. Top-left panel: a young page in a white tabard kneeling to swear an oath, holding a small shield. Top-right panel: a robed acolyte lighting candles in a sunlit temple. Bottom-left panel: townsfolk and a squire gathering beneath a white and gold banner at dawn. Bottom-right panel: a determined shieldmaiden in silver mail holding a large round white shield."
+ },
+ {
+  "batch": 26,
+  "kind": "grid",
+  "faction": "Oathsong",
+  "cells": [
+   "choir_cantor",
+   "lancer_of_dawn",
+   "sanctuary_ward",
+   "healing_hymn"
+  ],
+  "names": [
+   "Choir Cantor",
+   "Lancer of the Dawn",
+   "Sanctuary Ward",
+   "Healing Hymn"
+  ],
+  "prompt": "Create one wide landscape image, 1536 x 1024 pixels, divided into a 2 x 2 grid of four separate fantasy card illustrations with thin, straight black lines between the panels. Style for every panel: a painterly, highly detailed dark-fantasy oil painting with dramatic, cinematic golden-hour lighting, rich colour and gritty texture, like a premium trading-card illustration. Setting and palette: sunlit cathedrals and white stone, dawn light, knights and winged guardians; white, ivory and gold with soft radiant light. No text, letters, numbers, logos, signatures, borders or card frames anywhere. Each panel is its own complete painting that fills its panel edge to edge; keep the main subject centred with a little space around it. Top-left panel: a singer in white robes leading a choir in a cathedral, golden light streaming in. Top-right panel: a mounted knight with a long lance charging at sunrise. Bottom-left panel: a dome of golden light shielding a kneeling soldier from falling arrows. Bottom-right panel: a priestess singing over a wounded soldier as soft golden light heals his wounds."
+ },
+ {
+  "batch": 27,
+  "kind": "grid",
+  "faction": "Oathsong",
+  "cells": [
+   "call_to_arms",
+   "knight_silver_oath",
+   "pegasus_rider",
+   "hymn_of_valor"
+  ],
+  "names": [
+   "Squires to the Line",
+   "Knight of the Silver Oath",
+   "Pegasus Rider",
+   "Hymn of Valor"
+  ],
+  "prompt": "Create one wide landscape image, 1536 x 1024 pixels, divided into a 2 x 2 grid of four separate fantasy card illustrations with thin, straight black lines between the panels. Style for every panel: a painterly, highly detailed dark-fantasy oil painting with dramatic, cinematic golden-hour lighting, rich colour and gritty texture, like a premium trading-card illustration. Setting and palette: sunlit cathedrals and white stone, dawn light, knights and winged guardians; white, ivory and gold with soft radiant light. No text, letters, numbers, logos, signatures, borders or card frames anywhere. Each panel is its own complete painting that fills its panel edge to edge; keep the main subject centred with a little space around it. Top-left panel: a row of young squires stepping into line with spears and shields, a knight beside them. Top-right panel: a knight in shining silver armour with a squire at her side, sword held upright. Bottom-left panel: a knight riding a white winged horse through bright clouds. Bottom-right panel: a golden harp glowing on a cathedral altar, light radiating from its strings."
+ },
+ {
+  "batch": 28,
+  "kind": "grid",
+  "faction": "Oathsong",
+  "cells": [
+   "judgment_light",
+   "paladin_commander",
+   "sanctified_ground",
+   "oathbound_guardian"
+  ],
+  "names": [
+   "Judgment Light",
+   "Paladin Commander",
+   "Sanctified Ground",
+   "Oathbound Guardian"
+  ],
+  "prompt": "Create one wide landscape image, 1536 x 1024 pixels, divided into a 2 x 2 grid of four separate fantasy card illustrations with thin, straight black lines between the panels. Style for every panel: a painterly, highly detailed dark-fantasy oil painting with dramatic, cinematic golden-hour lighting, rich colour and gritty texture, like a premium trading-card illustration. Setting and palette: sunlit cathedrals and white stone, dawn light, knights and winged guardians; white, ivory and gold with soft radiant light. No text, letters, numbers, logos, signatures, borders or card frames anywhere. Each panel is its own complete painting that fills its panel edge to edge; keep the main subject centred with a little space around it. Top-left panel: a beam of blinding white light striking down from the heavens onto a giant monster. Top-right panel: a paladin commander in gold-trimmed armour pointing his sword forward, leading knights. Bottom-left panel: a circle of glowing holy runes on the ground of a stone courtyard, petals falling. Bottom-right panel: a towering armoured guardian holding a massive tower shield, soldiers sheltering behind it."
+ },
+ {
+  "batch": 29,
+  "kind": "grid",
+  "faction": "Oathsong",
+  "cells": [
+   "last_stand",
+   "archon_of_mercy",
+   "wrath_of_dawn",
+   "seraph_first_song"
+  ],
+  "names": [
+   "Hold the Gate",
+   "Archon of Mercy",
+   "Wrath of the Dawn",
+   "Seraph of the First Song"
+  ],
+  "prompt": "Create one wide landscape image, 1536 x 1024 pixels, divided into a 2 x 2 grid of four separate fantasy card illustrations with thin, straight black lines between the panels. Style for every panel: a painterly, highly detailed dark-fantasy oil painting with dramatic, cinematic golden-hour lighting, rich colour and gritty texture, like a premium trading-card illustration. Setting and palette: sunlit cathedrals and white stone, dawn light, knights and winged guardians; white, ivory and gold with soft radiant light. No text, letters, numbers, logos, signatures, borders or card frames anywhere. Each panel is its own complete painting that fills its panel edge to edge; keep the main subject centred with a little space around it. Top-left panel: a small band of knights holding a castle gate against an overwhelming horde. Top-right panel: a serene winged warrior with outstretched arms, young squires kneeling beneath. Bottom-left panel: a blazing sunrise exploding across a battlefield, its light sweeping armies away. Bottom-right panel: a six-winged seraph singing in the sky, rays of light pouring from her voice."
+ },
+ {
+  "batch": 30,
+  "kind": "grid",
+  "faction": "Oathsong",
+  "cells": [
+   "dawnlight_shard",
+   "solenne_avatar",
+   "eternal_oath",
+   "dawn_resurrection"
+  ],
+  "names": [
+   "Dawnlight Shard",
+   "Solenne, Avatar of Dawn",
+   "The Eternal Oath",
+   "Dawn of Resurrection"
+  ],
+  "prompt": "Create one wide landscape image, 1536 x 1024 pixels, divided into a 2 x 2 grid of four separate fantasy card illustrations with thin, straight black lines between the panels. Style for every panel: a painterly, highly detailed dark-fantasy oil painting with dramatic, cinematic golden-hour lighting, rich colour and gritty texture, like a premium trading-card illustration. Setting and palette: sunlit cathedrals and white stone, dawn light, knights and winged guardians; white, ivory and gold with soft radiant light. No text, letters, numbers, logos, signatures, borders or card frames anywhere. Each panel is its own complete painting that fills its panel edge to edge; keep the main subject centred with a little space around it. Top-left panel: a glowing white-gold crystal shard radiating soft sunlight on a marble altar. Top-right panel: a radiant golden avatar of the dawn with wings of light, hovering above a cathedral. Bottom-left panel: an ancient stone oath tablet glowing gold, ghostly winged spirits rising around it. Bottom-right panel: fallen soldiers rising to their feet in golden dawn light on a battlefield."
+ },
+ {
+  "batch": 31,
+  "kind": "grid",
+  "faction": "Lorebound",
+  "cells": [
+   "apprentice_scribe",
+   "glyph_of_hesitation",
+   "inkbound_familiar",
+   "wellspring_seeker"
+  ],
+  "names": [
+   "Apprentice Scribe",
+   "Glyph of Hesitation",
+   "Inkbound Familiar",
+   "Wellspring Seeker"
+  ],
+  "prompt": "Create one wide landscape image, 1536 x 1024 pixels, divided into a 2 x 2 grid of four separate fantasy card illustrations with thin, straight black lines between the panels. Style for every panel: a painterly, highly detailed dark-fantasy oil painting with dramatic, cinematic golden-hour lighting, rich colour and gritty texture, like a premium trading-card illustration. Setting and palette: candlelit ancient archives, floating books and scrolls, glowing violet runes and ink; purples and deep indigo with warm candle gold. No text, letters, numbers, logos, signatures, borders or card frames anywhere. Each panel is its own complete painting that fills its panel edge to edge; keep the main subject centred with a little space around it. Top-left panel: a young scribe hunched over a desk writing by candlelight, faint visions of the future swirling in the ink. Top-right panel: a glowing violet rune hanging in the air, freezing a charging warrior mid-stride. Bottom-left panel: a small winged cat made of living ink perched on an open book, dripping ink. Bottom-right panel: a robed seeker kneeling at a glowing stone well that holds floating motes of light."
+ },
+ {
+  "batch": 32,
+  "kind": "grid",
+  "faction": "Lorebound",
+  "cells": [
+   "archive_sentinel",
+   "glimpse_the_pages",
+   "the_first_chapter",
+   "unwritten_answer"
+  ],
+  "names": [
+   "Archive Sentinel",
+   "Glimpse the Pages",
+   "The First Chapter",
+   "Unwritten Answer"
+  ],
+  "prompt": "Create one wide landscape image, 1536 x 1024 pixels, divided into a 2 x 2 grid of four separate fantasy card illustrations with thin, straight black lines between the panels. Style for every panel: a painterly, highly detailed dark-fantasy oil painting with dramatic, cinematic golden-hour lighting, rich colour and gritty texture, like a premium trading-card illustration. Setting and palette: candlelit ancient archives, floating books and scrolls, glowing violet runes and ink; purples and deep indigo with warm candle gold. No text, letters, numbers, logos, signatures, borders or card frames anywhere. Each panel is its own complete painting that fills its panel edge to edge; keep the main subject centred with a little space around it. Top-left panel: a stone guardian statue covered in carved glowing runes, standing guard at a library door. Top-right panel: the pages of a book flying open in a whirl of light, revealing glimpses of future scenes. Bottom-left panel: an ancient leather-bound book opening for the first time, its first page glowing with violet script. Bottom-right panel: a hand writing a glowing sigil in mid-air that stops a fireball cold."
+ },
+ {
+  "batch": 33,
+  "kind": "grid",
+  "faction": "Lorebound",
+  "cells": [
+   "runecarver_adept",
+   "recall_the_lesson",
+   "tome_of_binding",
+   "well_drinker_sage"
+  ],
+  "names": [
+   "Runecarver Adept",
+   "Recall the Lesson",
+   "Tome of Binding",
+   "Well-Drinker Sage"
+  ],
+  "prompt": "Create one wide landscape image, 1536 x 1024 pixels, divided into a 2 x 2 grid of four separate fantasy card illustrations with thin, straight black lines between the panels. Style for every panel: a painterly, highly detailed dark-fantasy oil painting with dramatic, cinematic golden-hour lighting, rich colour and gritty texture, like a premium trading-card illustration. Setting and palette: candlelit ancient archives, floating books and scrolls, glowing violet runes and ink; purples and deep indigo with warm candle gold. No text, letters, numbers, logos, signatures, borders or card frames anywhere. Each panel is its own complete painting that fills its panel edge to edge; keep the main subject centred with a little space around it. Top-left panel: a focused adept carving glowing runes into a stone tablet with a silver chisel. Top-right panel: an elderly teacher pointing at a board of glowing symbols while memories swirl around a student. Bottom-left panel: a heavy iron-clasped tome whose chains of violet light bind a shadowy beast. Bottom-right panel: an old sage drinking glowing water from a stone well, eyes shining with knowledge."
+ },
+ {
+  "batch": 34,
+  "kind": "grid",
+  "faction": "Lorebound",
+  "cells": [
+   "quillstorm",
+   "glyphwarden_golem",
+   "saga_sunken_library",
+   "erase_from_history"
+  ],
+  "names": [
+   "Quillstorm",
+   "Glyphwarden Golem",
+   "Saga of the Sunken Library",
+   "Erase from History"
+  ],
+  "prompt": "Create one wide landscape image, 1536 x 1024 pixels, divided into a 2 x 2 grid of four separate fantasy card illustrations with thin, straight black lines between the panels. Style for every panel: a painterly, highly detailed dark-fantasy oil painting with dramatic, cinematic golden-hour lighting, rich colour and gritty texture, like a premium trading-card illustration. Setting and palette: candlelit ancient archives, floating books and scrolls, glowing violet runes and ink; purples and deep indigo with warm candle gold. No text, letters, numbers, logos, signatures, borders or card frames anywhere. Each panel is its own complete painting that fills its panel edge to edge; keep the main subject centred with a little space around it. Top-left panel: a storm of hundreds of glowing quills spiralling through a great library hall. Top-right panel: a towering golem built from stacked books and stone, runes glowing across its body. Bottom-left panel: a vast library sunken underwater, shelves and books drifting, shafts of light from above. Bottom-right panel: a warrior's figure dissolving into drifting letters and ink as a page is wiped clean."
+ },
+ {
+  "batch": 35,
+  "kind": "grid",
+  "faction": "Lorebound",
+  "cells": [
+   "stargazer_oracle",
+   "keeper_of_pages",
+   "chronicles_end",
+   "living_codex"
+  ],
+  "names": [
+   "Stargazer Oracle",
+   "Keeper of Ten Thousand Pages",
+   "Chronicle's End",
+   "The Living Codex"
+  ],
+  "prompt": "Create one wide landscape image, 1536 x 1024 pixels, divided into a 2 x 2 grid of four separate fantasy card illustrations with thin, straight black lines between the panels. Style for every panel: a painterly, highly detailed dark-fantasy oil painting with dramatic, cinematic golden-hour lighting, rich colour and gritty texture, like a premium trading-card illustration. Setting and palette: candlelit ancient archives, floating books and scrolls, glowing violet runes and ink; purples and deep indigo with warm candle gold. No text, letters, numbers, logos, signatures, borders or card frames anywhere. Each panel is its own complete painting that fills its panel edge to edge; keep the main subject centred with a little space around it. Top-left panel: a winged oracle on a tower balcony reading the stars, constellations glowing violet overhead. Top-right panel: an enormous robed keeper among towering shelves, thousands of pages orbiting around them. Bottom-left panel: the last page of an enormous chronicle burning with violet fire as the book closes. Bottom-right panel: a giant living book creature with pages like wings and runes for eyes, rising above a library."
+ },
+ {
+  "batch": 36,
+  "kind": "grid",
+  "faction": "Lorebound",
+  "cells": [
+   "runestone_shard",
+   "ninefold_eye",
+   "librarian_oth",
+   "the_final_page"
+  ],
+  "names": [
+   "Runestone Shard",
+   "The Ninefold Eye",
+   "Eternal Librarian Oth",
+   "The Final Page"
+  ],
+  "prompt": "Create one wide landscape image, 1536 x 1024 pixels, divided into a 2 x 2 grid of four separate fantasy card illustrations with thin, straight black lines between the panels. Style for every panel: a painterly, highly detailed dark-fantasy oil painting with dramatic, cinematic golden-hour lighting, rich colour and gritty texture, like a premium trading-card illustration. Setting and palette: candlelit ancient archives, floating books and scrolls, glowing violet runes and ink; purples and deep indigo with warm candle gold. No text, letters, numbers, logos, signatures, borders or card frames anywhere. Each panel is its own complete painting that fills its panel edge to edge; keep the main subject centred with a little space around it. Top-left panel: a glowing violet crystal shard carved with runes, resting on an open ancient book in candlelight. Top-right panel: a great floating eye made of nine rings of glowing runes, hovering in a dark archive. Bottom-left panel: an impossibly old librarian with a long white beard floating among endless shelves, books orbiting him. Bottom-right panel: a single final page tearing free from a book and erupting with violet light that sweeps across a battlefield."
+ },
+ {
+  "batch": 37,
+  "kind": "heroes",
+  "faction": "Heroes",
+  "cells": [
+   "hero:farstrider",
+   "hero:wildborn"
+  ],
+  "names": [
+   "Selene Windward",
+   "Mother Bramblewood"
+  ],
+  "prompt": "Create one wide landscape image, 1536 x 1024 pixels, split down the middle into two separate tall portrait paintings with a thin, straight black line between them. Each is a heroic character portrait from the waist up. Style for every panel: a painterly, highly detailed dark-fantasy oil painting with dramatic, cinematic golden-hour lighting, rich colour and gritty texture, like a premium trading-card illustration. No text, letters, numbers, logos, signatures, borders or card frames anywhere. Each panel is its own complete painting that fills its panel edge to edge; keep the main subject centred with a little space around it. Left panel: a confident sky-sailor captain with windswept hair and a long blue coat, standing at the prow of an airship, storm clouds and sunlight behind her, blues, silver and white. Right panel: an ancient, motherly druid with bark-textured skin and a crown of branches and flowers, holding a gnarled staff, deep green forest and amber light around her."
+ },
+ {
+  "batch": 38,
+  "kind": "heroes",
+  "faction": "Heroes",
+  "cells": [
+   "hero:shadowmarked",
+   "hero:oathsong"
+  ],
+  "names": [
+   "Nyra Vesk, the Quiet Knife",
+   "Dame Aurelle, First Oath"
+  ],
+  "prompt": "Create one wide landscape image, 1536 x 1024 pixels, split down the middle into two separate tall portrait paintings with a thin, straight black line between them. Each is a heroic character portrait from the waist up. Style for every panel: a painterly, highly detailed dark-fantasy oil painting with dramatic, cinematic golden-hour lighting, rich colour and gritty texture, like a premium trading-card illustration. No text, letters, numbers, logos, signatures, borders or card frames anywhere. Each panel is its own complete painting that fills its panel edge to edge; keep the main subject centred with a little space around it. Left panel: a calm, dangerous assassin in a dark hooded cloak, half her face in shadow, a slender dagger held low, rainy rooftops at night behind her, blacks with violet highlights. Right panel: a veteran paladin dame in white and gold plate armour, greying hair, holding a longsword upright before her, warm cathedral light behind her."
+ },
+ {
+  "batch": 39,
+  "kind": "heroes",
+  "faction": "Heroes",
+  "cells": [
+   "hero:lorebound"
+  ],
+  "names": [
+   "The Archivist Ninefold"
+  ],
+  "prompt": "Create one tall portrait image, 1024 x 1536 pixels: a heroic character portrait from the waist up. Style for every panel: a painterly, highly detailed dark-fantasy oil painting with dramatic, cinematic golden-hour lighting, rich colour and gritty texture, like a premium trading-card illustration. No text, letters, numbers, logos, signatures, borders or card frames anywhere. Each panel is its own complete painting that fills its panel edge to edge; keep the main subject centred with a little space around it. The portrait: a mysterious robed archivist whose face is hidden under a deep hood, nine floating rings of glowing violet runes circling them, an endless candlelit library behind."
+ }
+]
