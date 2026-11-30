@@ -346,3 +346,21 @@ button.linkish:hover:not(:disabled) { background: none; color: #fff; }
 .herobox:has(.hport) { display: grid; grid-template-columns: auto 1fr; column-gap: 10px; align-items: center; }
 .herobox .hport { grid-row: span 3; }
 .herobox:has(.hport) .mini { justify-self: start; }
+
+/* ----- foil cards: rainbow sheen over the whole card; follows the pointer on hover ----- */
+.card.foil { box-shadow: 0 0 0 1px rgba(255,236,170,.7), 0 0 16px rgba(255,214,130,.5), 0 4px 10px rgba(0,0,0,.6); }
+.card .foilfx { position: absolute; inset: 0; z-index: 3; pointer-events: none; border-radius: inherit; overflow: hidden;
+  background:
+    linear-gradient(115deg, transparent 30%, rgba(255,90,170,.5) 38%, rgba(255,220,90,.5) 43%, rgba(90,255,190,.5) 48%, rgba(90,200,255,.5) 53%, rgba(190,110,255,.5) 58%, transparent 66%),
+    repeating-linear-gradient(60deg, rgba(255,255,255,.07) 0 1px, transparent 1px 5px);
+  background-size: 260% 260%, 100% 100%;
+  background-position: var(--fx, 0%) var(--fy, 0%), 0 0;
+  mix-blend-mode: overlay; opacity: .7;
+  animation: foildrift 7s ease-in-out infinite alternate; }
+.card .foilfx::after { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at var(--gx, 30%) var(--gy, 20%), rgba(255,255,255,.45), transparent 38%); mix-blend-mode: overlay; }
+.card.foil.tilt .foilfx { animation: none; opacity: .9; }
+@keyframes foildrift { from { background-position: 0% 0%, 0 0; } to { background-position: 100% 100%, 0 0; } }
+@media (prefers-reduced-motion: reduce) { .card .foilfx { animation: none; background-position: 30% 30%, 0 0; } }
+.newtag.foiltag { background: linear-gradient(90deg, #ff5aa0, #ffd23c, #3cffaa, #3cbeff, #b45aff); color: #1a0e07; font-weight: 800; }
+.foilmark { color: #ffe08a; font-weight: 700; text-shadow: 0 0 6px rgba(255,210,120,.8); }
+.foiltoggle { margin: 6px 0 2px; display: flex; gap: 6px; align-items: center; color: #eadcc4; }

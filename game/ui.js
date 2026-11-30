@@ -33,7 +33,7 @@ function cardFace(o, big, cls = '') {
     }
   }
   const kl = kwLine(o), id = d.token ? '' : d.id, tl = (d.text || '').length;
-  const classes = ['card', big ? 'big' : '', cls, onBoard && inPlay(o) && o.tapped ? 'tapped' : '', d.name.length > 19 ? 'longname' : '', tl > 150 ? 'xlong' : tl > 105 ? 'long' : ''].join(' ');
+  const classes = ['card', o.foil ? 'foil' : '', big ? 'big' : '', cls, onBoard && inPlay(o) && o.tapped ? 'tapped' : '', d.name.length > 19 ? 'longname' : '', tl > 150 ? 'xlong' : tl > 105 ? 'long' : ''].join(' ');
   const hasArt = id && typeof CARD_ART !== 'undefined' && CARD_ART.has(id);
   const art = hasArt ? `<div class="art" style="background-image:url('art/${id}.webp')"></div>` : `<div class="art ph"><span>${FAC[d.fac].s}</span></div>`;
   return `<div class="${classes}" style="--fc:${fc};--frame:url('frames/${d.fac.toLowerCase()}.webp')" data-act="card" data-uid="${o.uid || ''}" data-def="${id}" tabindex="0">`
@@ -42,7 +42,7 @@ function cardFace(o, big, cls = '') {
     + `<div class="ty"><span>${d.token ? 'Token ' : ''}${d.type}${kl ? ' · ' + kl : ''}</span>${d.rar && typeof RARITY !== 'undefined' ? `<span class="rar r${d.rar}" title="${RARITY[d.rar]}">${RARITY[d.rar]}</span>` : ''}</div>`
     + `<div class="wm" aria-hidden="true">${FAC[d.fac].s}</div><div class="tx">${esc(d.text || '')}</div>`
     + (b.length ? `<div class="bd">${b.map(x => x.startsWith('<span') ? x : `<span>${x}</span>`).join('')}</div>` : '')
-    + st + `</div>`;
+    + st + (o.foil ? '<div class="foilfx" aria-hidden="true"></div>' : '') + `</div>`;
 }
 
 function candCls(o, zone) {
@@ -283,6 +283,16 @@ function cardClick(uid) {
     }
     if (q.attackers.includes(uid) && UI.blkSel && q.pairs[uid].includes(UI.blkSel)) { UI.blk[uid] = UI.blkSel; UI.blkSel = null; render(); return; }
   }
+}
+// Foil sheen follows the pointer.
+if (typeof document !== 'undefined') {
+  document.addEventListener('pointermove', e => {
+    const c = e.target.closest && e.target.closest('.card.foil'); if (!c) return;
+    const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+    c.classList.add('tilt'); c.style.setProperty('--fx', `${x * 100}%`); c.style.setProperty('--fy', `${y * 100}%`);
+    c.style.setProperty('--gx', `${x * 100}%`); c.style.setProperty('--gy', `${y * 100}%`);
+  });
+  document.addEventListener('pointerout', e => { const c = e.target.closest && e.target.closest('.card.foil'); if (c && !c.contains(e.relatedTarget)) c.classList.remove('tilt'); });
 }
 function onHover(e) {
   if (!G) return;

@@ -1,7 +1,7 @@
 // ================= AHRIVAEA TCG SERVER (Cloudflare Worker + Durable Object) =================
 import { DEFS, HEROES, DECKS, MANA, RELEASES, CURRENT_RELEASE, replayGame, viewFor, validWire, gameState } from './core.js';
 
-const ECON = { startSol: 500, starterPrice: 500, winSol: 20, packPrice: 100, packSize: 5, tradeValue: 5, maxCopies: 3, deckSize: 40, maxDecks: 30, maxMana: 25, defaultMana: 15, freeMana: 10 };
+const ECON = { startSol: 500, starterPrice: 500, winSol: 20, packPrice: 100, packSize: 5, tradeValue: 5, maxCopies: 3, deckSize: 40, maxDecks: 30, maxMana: 25, defaultMana: 15, freeMana: 10, foilChance: 0.05, foilSellMult: 3 };
 const SET = () => Object.values(DEFS).filter(d => d.type !== 'Mana').map(d => d.id);
 // Expansion Packs: 3 Common, 1 Uncommon and 1 Rare slot that is Legendary 15% of the time.
 const PACK_SLOTS = ['C', 'C', 'C', 'U', 'RL'];
@@ -136,7 +136,7 @@ export class Hub {
   }
   save(user) { return this.store.put('u:' + user.name.toLowerCase(), user); }
   pub(user) {
-    return { name: user.name, sol: user.sol, collection: user.collection, locked: user.locked || {}, decks: user.decks, stats: user.stats,
+    return { name: user.name, sol: user.sol, collection: user.collection, locked: user.locked || {}, foils: user.foils || {}, decks: user.decks, stats: user.stats,
       admin: this.isAdmin(user), inGame: !!user.game, notice: user.notice || null };
   }
 
@@ -196,7 +196,16 @@ export class Hub {
     await this.save(user);
     return { account: this.pub(user) };
   }
-  sellable(user, id) { return Math.max(0, (user.collection[id] || 0) - ((user.locked || {})[id] || 0)); }
+  // collection[id] counts every copy; foils[id] says how many of those copies are foil. Starter copies are never foil.
+  sellable(user, id) { return Math.max(0, (user.collection[id] || 0) - ((user.locked || {})[id] || 0) - ((user.foils || {})[id] || 0)); }
+  foilCount(user, id) { return (user.foils || {})[id] || 0; }
+  // How many copies of each card in a deck show as foil in games (decks use foils unless turned off).
+  deckFoils(user, deck) {
+    const out = {};
+    if (deck.foil === false) return out;
+    for (const [id, k] of Object.entries(deck.cards || {})) { const f = Math.min(k, this.foilCount(user, id)); if (f) out[id] = f; }
+    return out;
+  }
   async pack(user) {
     if (user.game) fail(409, 'Finish or forfeit your current game first.');
     if (user.sol < ECON.packPrice) fail(400, `A pack costs ${ECON.packPrice} Sol.`);
@@ -206,14 +215,17 @@ export class Hub {
       const pool = inRelease.filter(id => DEFS[id].rar === rar);
       cards.push(pool[randInt(pool.length)]);
     }
-    const opened = cards.map((id, i) => ({ id, rar: DEFS[id].rar, fresh: !user.collection[id] && cards.indexOf(id) === i }));
+    const foil = cards.map(() => crypto.getRandomValues(new Uint32Array(1))[0] / 4294967296 < ECON.foilChance);
+    const opened = cards.map((id, i) => ({ id, rar: DEFS[id].rar, foil: foil[i], fresh: !user.collection[id] && cards.indexOf(id) === i }));
     user.sol -= ECON.packPrice;
-    cards.forEach(id => user.collection[id] = (user.collection[id] || 0) + 1);
+    user.foils = user.foils || {};
+    cards.forEach((id, i) => { user.collection[id] = (user.collection[id] || 0) + 1; if (foil[i]) user.foils[id] = (user.foils[id] || 0) + 1; });
+    if (foil.some(Boolean)) user.stats.foils = (user.stats.foils || 0) + foil.filter(Boolean).length;
     user.stats.packs++;
     await this.save(user);
     return { opened, account: this.pub(user) };
   }
-  async trade(user, { id, n, all }) {
+  async trade(user, { id, n, all, foil }) {
     let gained = 0;
     if (all) {
       // sell pack copies beyond the 3 a deck can use
@@ -223,9 +235,16 @@ export class Hub {
       }
     } else {
       if (!DEFS[id] || DEFS[id].type === 'Mana') fail(400, 'That card can’t be sold.');
-      const k = Math.min(Math.max(1, Math.floor(+n || 1)), this.sellable(user, id));
-      if (k <= 0) fail(400, 'Cards from your starter deck can’t be sold.');
-      user.collection[id] -= k; gained = k * SELL[DEFS[id].rar];
+      if (foil) {
+        const k = Math.min(Math.max(1, Math.floor(+n || 1)), this.foilCount(user, id));
+        if (k <= 0) fail(400, 'You have no foil copy of that card.');
+        user.collection[id] -= k; user.foils[id] -= k; if (!user.foils[id]) delete user.foils[id];
+        gained = k * SELL[DEFS[id].rar] * ECON.foilSellMult;
+      } else {
+        const k = Math.min(Math.max(1, Math.floor(+n || 1)), this.sellable(user, id));
+        if (k <= 0) fail(400, this.foilCount(user, id) ? 'Only your foil copies are left to sell.' : 'Cards from your starter deck can’t be sold.');
+        user.collection[id] -= k; gained = k * SELL[DEFS[id].rar];
+      }
     }
     for (const cid of Object.keys(user.collection)) if (user.collection[cid] <= 0) delete user.collection[cid];
     user.sol += gained;
@@ -251,7 +270,7 @@ export class Hub {
     if (mana > (user.collection[MANA[fac]] || 0)) fail(400, `You don't own ${mana} ${DEFS[MANA[fac]].name}. They're free in the Shop.`);
     const id = /^d[0-9a-f]{8}$/.test(deck.id || '') ? deck.id : 'd' + randHex(4);
     const i = user.decks.findIndex(d => d.id === id);
-    const clean = { id, name, fac, cards, mana };
+    const clean = { id, name, fac, cards, mana, foil: deck.foil !== false };
     if (i >= 0) user.decks[i] = clean;
     else { if (user.decks.length >= ECON.maxDecks) fail(400, `You can keep up to ${ECON.maxDecks} decks.`); user.decks.push(clean); }
     await this.save(user);
@@ -280,7 +299,7 @@ export class Hub {
     if (!HEROES[aiFac]) fail(400, 'Choose an opponent.');
     if (user.game) await this.finish(user, await this.store.get('g:' + user.game), false, true);
     const rec = { id: 'g' + randHex(8), owner: user.name.toLowerCase(), seed: crypto.getRandomValues(new Uint32Array(1))[0], answers: [], created: Date.now(),
-      cfg: { decks: [deck.fac, aiFac], lists: [list, null], mana: [mana, null], names: [user.name, 'Computer'], ai: [false, true], level: level === 'normal' ? 'normal' : 'hard' } };
+      cfg: { decks: [deck.fac, aiFac], lists: [list, null], mana: [mana, null], foils: [this.deckFoils(user, deck), null], names: [user.name, 'Computer'], ai: [false, true], level: level === 'normal' ? 'normal' : 'hard' } };
     const st = await this.run(rec);
     user.game = rec.id;
     await this.store.put('g:' + rec.id, rec);

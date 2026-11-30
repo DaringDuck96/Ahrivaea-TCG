@@ -1,7 +1,7 @@
 // ================= ONLINE CLIENT: accounts, hub screens, games against the computer =================
 const ONLINE = true;
 let ACC = null, CONF = null, TOKEN = null, SCREEN = 'home', VIEW = {}, GAME_ID = null, BUSY = false, TOAST = null, ADMIN = null, ACC_MODE = 'loading';
-const ECONF = () => (CONF && CONF.econ) || { startSol: 500, starterPrice: 500, winSol: 20, packPrice: 100, packSize: 5, tradeValue: 5, maxCopies: 3, deckSize: 40, maxMana: 25, defaultMana: 15, freeMana: 10 };
+const ECONF = () => (CONF && CONF.econ) || { startSol: 500, starterPrice: 500, winSol: 20, packPrice: 100, packSize: 5, tradeValue: 5, maxCopies: 3, deckSize: 40, maxMana: 25, defaultMana: 15, freeMana: 10, foilChance: 0.05, foilSellMult: 3 };
 const SETIDS = () => Object.values(DEFS).filter(d => d.type !== 'Mana').map(d => d.id);
 
 function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { return null; } }
@@ -69,7 +69,8 @@ function onGameEnd() {}
 // ---------- helpers ----------
 const owned = id => (ACC.collection[id] || 0);
 const lockedN = id => ((ACC.locked || {})[id] || 0);
-const sellable = id => Math.max(0, owned(id) - lockedN(id));
+const foilN = id => (ACC.foils || {})[id] || 0;
+const sellable = id => Math.max(0, owned(id) - lockedN(id) - foilN(id));
 const deckCount = d => Object.values(d.cards).reduce((s, n) => s + n, 0);
 const deckMana = d => d.mana == null ? ECONF().defaultMana : d.mana;
 const deckProblems = d => {
@@ -182,8 +183,9 @@ function editHTML() {
       : `<div class="herobox empty"><b>Choose a hero</b><span>Or click any card to use its faction's hero.</span><div class="heropick">${Object.keys(HEROES).map(x => `<button class="mini" style="--fc:${FAC[x].c}" data-act="sethero" data-f="${x}">${x}</button>`).join('')}</div></div>`}
     <div class="bcount"><span class="count ${n === E.deckSize ? 'ok' : ''}">${n}/${E.deckSize}</span><span class="muted small">${pr.length ? esc(pr.join(', ')) : 'Ready to play'}</span></div>
     ${d.fac ? `<div class="manarow" style="--fc:${FAC[d.fac].c}"><span><b>${esc(MANA_NAMES[d.fac])}</b> <span class="muted small">Mana, you own ${owned(MANA[d.fac])}</span></span><span class="stepper"><button class="mini ghost" data-act="mana" data-d="-1" ${deckMana(d) <= 0 ? 'disabled' : ''} aria-label="One fewer Mana card">−</button><b>${deckMana(d)}</b><button class="mini ghost" data-act="mana" data-d="1" ${deckMana(d) >= Math.min(ECONF().maxMana, owned(MANA[d.fac])) ? 'disabled' : ''} aria-label="One more Mana card">+</button></span></div>${owned(MANA[d.fac]) < ECONF().maxMana ? `<button class="linkbtn small" data-act="nav" data-to="shop">Get more ${esc(MANA_NAMES[d.fac])} free in the Shop</button>` : ''}` : ''}
+    ${Object.keys(d.cards).some(id => foilN(id)) ? `<label class="chk small foiltoggle"><input type="checkbox" data-act="foiltoggle" ${d.foil !== false ? 'checked' : ''}> Use my foil copies in this deck</label>` : ''}
     ${curveHTML(d.cards)}
-    <div class="dlist2">${list.map(([id, k]) => `<button class="dline r${DEFS[id].rar}" style="--fc:${FAC[DEFS[id].fac].c}" data-act="remcard" data-id="${id}" title="Click to remove one"><em>${costStr(DEFS[id])}</em> ${esc(DEFS[id].name)} <span>×${k}</span></button>`).join('') || '<p class="muted small">Click cards on the left to add them.</p>'}
+    <div class="dlist2">${list.map(([id, k]) => `<button class="dline r${DEFS[id].rar}" style="--fc:${FAC[DEFS[id].fac].c}" data-act="remcard" data-id="${id}" title="Click to remove one"><em>${costStr(DEFS[id])}</em> ${esc(DEFS[id].name)} <span>${d.foil !== false && Math.min(k, foilN(id)) ? `<b class="foilmark" title="${Math.min(k, foilN(id))} foil">✦${Math.min(k, foilN(id))}</b> ` : ''}×${k}</span></button>`).join('') || '<p class="muted small">Click cards on the left to add them.</p>'}
 </div>
     <div class="bbtns"><button data-act="savedeck" ${BUSY ? 'disabled' : ''}>Done</button><button class="ghost" data-act="autofill" ${d.fac ? '' : 'disabled'}>Auto-fill</button><button class="ghost" data-act="cleardeck">Clear</button><button class="ghost" data-act="nav" data-to="decks">Cancel</button></div>
   </aside></div>`;
@@ -195,13 +197,14 @@ function collectionHTML() {
   const ex = totalOverflow(), exSol = Object.keys(ACC.collection).reduce((s, id) => s + overflow(id) * sellOf(id), 0);
   const have = SETIDS().filter(id => owned(id)).length;
   return `<div class="hub wide"><h1>Collection</h1>
-  <p class="sub">${have} of ${SETIDS().length} cards in ${esc((CONF && CONF.releaseName) || 'Intro to Ahrivaea')}. Cards from packs sell for 5 Sol (Common), 10 (Uncommon), 25 (Rare) or 60 (Legendary). Starter Deck cards can't be sold. Each Starter Deck also comes with 15 Mana cards of its faction.</p>
+  <p class="sub">${have} of ${SETIDS().length} cards in ${esc((CONF && CONF.releaseName) || 'Intro to Ahrivaea')}. Cards from packs sell for 5 Sol (Common), 10 (Uncommon), 25 (Rare) or 60 (Legendary). Foil copies sell for ${ECONF().foilSellMult}× as much and are never sold by the bulk button. Starter Deck cards can't be sold. Each Starter Deck also comes with 15 Mana cards of its faction.</p>
   <div class="filters">${['All', ...Object.keys(HEROES)].map(x => `<button class="${x === f ? '' : 'ghost'}" data-act="colfac" data-f="${x}">${x}</button>`).join('')}</div>
   <div class="filters">${['All', 'C', 'U', 'R', 'L'].map(x => `<button class="${x === r ? '' : 'ghost'}" data-act="colrar" data-f="${x}">${x === 'All' ? 'All rarities' : RARITY[x]}</button>`).join('')}
   ${ex ? `<button data-act="tradeall" class="tradeall" ${BUSY ? 'disabled' : ''}>Sell ${ex} copies beyond ${ECONF().maxCopies} for ${exSol} Sol</button>` : ''}</div>
   ${VIEW.flash ? `<div class="notice">${esc(VIEW.flash)}</div>` : ''}
-  <div class="pool">${ids.map(id => { const hv = owned(id), s = sellable(id), lk = Math.min(lockedN(id), hv);
-    return `<div class="pcard ${hv ? '' : 'none'}">${cardFace({ id }, false).replace('data-act="card"', 'data-act="x"')}<div class="own">${hv ? `Owned ×${hv}${lk ? ` (${lk} from starter)` : ''}` : 'Not owned'}${s ? ` <button class="mini" data-act="trade1" data-id="${id}" ${BUSY ? 'disabled' : ''}>Sell 1 for ${sellOf(id)} Sol</button>` : ''}</div></div>`; }).join('')}</div></div>`;
+  <div class="pool">${ids.map(id => { const hv = owned(id), s = sellable(id), lk = Math.min(lockedN(id), hv), fl = foilN(id);
+    const notes = [lk ? `${lk} from starter` : '', fl ? `${fl} foil` : ''].filter(Boolean).join(', ');
+    return `<div class="pcard ${hv ? '' : 'none'}">${cardFace({ id, foil: fl > 0 }, false).replace('data-act="card"', 'data-act="x"')}<div class="own">${hv ? `Owned ×${hv}${notes ? ` (${notes})` : ''}` : 'Not owned'}${s ? ` <button class="mini" data-act="trade1" data-id="${id}" ${BUSY ? 'disabled' : ''}>Sell 1 for ${sellOf(id)} Sol</button>` : ''}${fl ? ` <button class="mini ghost" data-act="tradefoil" data-id="${id}" ${BUSY ? 'disabled' : ''}>Sell 1 foil for ${sellOf(id) * ECONF().foilSellMult} Sol</button>` : ''}</div></div>`; }).join('')}</div></div>`;
 }
 function packArtHTML(tearing) {
   const r = RELEASES[(CONF && CONF.release) || CURRENT_RELEASE] || RELEASES[CURRENT_RELEASE];
@@ -214,7 +217,7 @@ function shopHTML() {
   <div class="packoffer">${packArtHTML(VIEW.tearing)}
   <div><h2 class="h2">${esc(rel)} Expansion Pack</h2><p class="sub small">${E.packSize} cards from all ${SETIDS().length} cards in ${esc(rel)}, including cards you can't get any other way: 3 Common, 1 Uncommon and 1 Rare. That Rare is upgraded to a Legendary ${lp}% of the time. You have ${ACC.sol} Sol.</p>
   <button data-act="buypack" ${can && !BUSY ? '' : 'disabled'}>Buy a pack for ${E.packPrice} Sol</button>${can ? '' : `<p class="muted small">You need ${E.packPrice - ACC.sol} more Sol. Win games or sell cards from packs.</p>`}</div></div>
-  ${opened ? `<h2 class="h2">You opened</h2><div class="reveal">${opened.map((c, i) => `<div class="rv" style="animation-delay:${i * 180}ms">${cardFace({ id: c.id }, false).replace('data-act="card"', 'data-act="x"')}${c.fresh ? '<div class="newtag">New</div>' : ''}</div>`).join('')}</div>` : ''}
+  ${opened ? `<h2 class="h2">You opened</h2><div class="reveal">${opened.map((c, i) => `<div class="rv" style="animation-delay:${i * 180}ms">${cardFace({ id: c.id, foil: c.foil }, false).replace('data-act="card"', 'data-act="x"')}${c.foil ? '<div class="newtag foiltag">Foil</div>' : c.fresh ? '<div class="newtag">New</div>' : ''}</div>`).join('')}</div>` : ''}
   <h2 class="h2">Mana cards: free</h2>
   <p class="sub small">Take ${E.freeMana} at a time, up to ${E.maxMana} of each, the most one deck can use. Choose how many go in each deck in the deck builder.</p>
   <div class="facpick">${Object.keys(HEROES).map(f => { const have = owned(MANA[f]), full = have >= E.maxMana; return `<button class="facbtn" style="--fc:${FAC[f].c}" data-act="freemana" data-f="${f}" ${full || BUSY ? 'disabled' : ''}><b>${esc(MANA_NAMES[f])}</b><span>${f} Mana. You have ${have}.</span><em>${full ? 'You have the most a deck can use' : `Get ${Math.min(E.freeMana, E.maxMana - have)} free`}</em></button>`; }).join('')}</div>
@@ -255,6 +258,7 @@ function hubClick(el, act) {
     case 'clearhero': { keepName(); const d = VIEW.draft; if (deckCount(d)) { VIEW.confirmHero = true; } else d.fac = null; render(); return true; }
     case 'clearheroyes': { const d = VIEW.draft; d.fac = null; d.cards = {}; VIEW.confirmHero = false; render(); return true; }
     case 'clearherono': VIEW.confirmHero = false; render(); return true;
+    case 'foiltoggle': { keepName(); VIEW.draft.foil = !(VIEW.draft.foil !== false); render(); return true; }
     case 'mana': { keepName(); const d = VIEW.draft, cap = Math.min(ECONF().maxMana, owned(MANA[d.fac])); d.mana = Math.max(0, Math.min(cap, deckMana(d) + +el.dataset.d)); render(); return true; }
     case 'freemana': { const f = el.dataset.f; busy(async () => { const r = await api('/api/mana', { fac: f }); ACC = r.account; TOAST = `You got ${r.got} ${MANA_NAMES[f]} for free.`; }); return true; }
     case 'cleardeck': keepName(); VIEW.draft.cards = {}; render(); return true;
@@ -271,6 +275,7 @@ function hubClick(el, act) {
     case 'colfac': VIEW.colFac = el.dataset.f; VIEW.flash = null; render(); return true;
     case 'colrar': VIEW.colRar = el.dataset.f; VIEW.flash = null; render(); return true;
     case 'trade1': busy(async () => { const r = await api('/api/trade', { id, n: 1 }); ACC = r.account; VIEW.flash = `Sold 1 ${DEFS[id].name} for ${r.gained} Sol.`; }); return true;
+    case 'tradefoil': busy(async () => { const r = await api('/api/trade', { id, n: 1, foil: true }); ACC = r.account; VIEW.flash = `Sold 1 foil ${DEFS[id].name} for ${r.gained} Sol.`; }); return true;
     case 'tradeall': busy(async () => { const r = await api('/api/trade', { all: true }); ACC = r.account; VIEW.flash = `Sold your extra copies for ${r.gained} Sol.`; }); return true;
     case 'changepw': { const cur = document.getElementById('pwcur').value, nw = document.getElementById('pwnew').value; busy(async () => { await api('/api/password', { current: cur, password: nw }); VIEW.pwOpen = false; TOAST = 'Password changed.'; }); return true; }
     case 'pwtoggle': VIEW.pwOpen = !VIEW.pwOpen; render(); return true;
